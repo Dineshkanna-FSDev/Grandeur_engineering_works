@@ -30,6 +30,29 @@ export const TICKER_ITEMS = [
 	'PACKING SOLUTIONS',
 ] as const;
 
+export const TRUST_METRICS = [
+	{
+		tag: 'Process',
+		value: '12-Step',
+		label: 'Controlled manufacturing & verification flow',
+	},
+	{
+		tag: 'Sectors',
+		value: '6+',
+		label: 'Industrial sectors served across India',
+	},
+	{
+		tag: 'Quality',
+		value: '100%',
+		label: 'Critical dimension inspection on machined parts',
+	},
+	{
+		tag: 'Logistics',
+		value: 'Export',
+		label: 'Ready for domestic & worldwide shipments',
+	},
+] as const;
+
 export const CAPABILITIES = [
 	{
 		id: 'packaging',
