@@ -1,45 +1,52 @@
 ---
 import { Image } from 'astro:assets';
-import evCratingImg from '../assets/ev-crating.jpg';
-import forkliftGreyIcon from '../assets/forklift-grey.png';
-import { EV_CRATING_STEPS } from '../data/site';
-
-const quickSpecs = [
-	{ label: 'Application', value: 'Electric Three-Wheeler / Export Freight' },
-	{ label: 'Base Structure', value: 'Heavy-Duty Forklift Timber Skid' },
-	{ label: 'Restraint Method', value: 'Wheel Chocks + Diagonal Bracing' },
-	{ label: 'Outer Enclosure', value: 'Reinforced Plywood Panel Crate' },
-] as const;
+import evPackingShowcase from '../assets/ev-packing-showcase.png';
 ---
 
 <section id="ev-crating" class="relative overflow-hidden border-b-2 border-charcoal bg-navy-900 py-20 text-white sm:py-24 lg:py-28">
-	<div class="bg-engineering-grid absolute inset-0 opacity-60" aria-hidden="true"></div>
+	<div class="bg-engineering-grid absolute inset-0 opacity-40" aria-hidden="true"></div>
 
 	<div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<!-- Header -->
+		<!-- Section Header -->
 		<div class="reveal grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
 			<div class="lg:col-span-7">
 				<span class="inline-flex items-center gap-2 rounded-full border-2 border-steel-300/70 bg-kraft px-3.5 py-1 shadow-[2px_2px_0px_#1D6FA5]">
 					<span class="font-mono text-[11px] font-bold tracking-[0.14em] text-navy-900 uppercase">
-						02 / Featured Case Study
+						02 / Safe Packing &amp; Shipping Solutions
 					</span>
 				</span>
 				<h2 class="mt-4 font-heading text-3xl font-bold text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
-					EV Auto &amp; Export Crating
+					Safe Packing for Domestic &amp; Export Shipments
 				</h2>
 				<p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-[17px]">
-					Shipping electric vehicles demands zero-shift immobilization, surface protection against
-					abrasion, and structural rigidity engineered for multi-stage road, sea, and container
-					handling.
+					Custom-engineered wooden crating and protective wrapping designed to safeguard electric
+					vehicles, machinery, and high-value cargo from dust, moisture, and transit damage.
 				</p>
 			</div>
 
-			<div class="lg:col-span-5 lg:text-right">
+			<div class="flex flex-col items-start gap-3 lg:col-span-5 lg:items-end">
+				<span class="inline-flex items-center gap-2 rounded-full border-2 border-[#1B5E20]/30 bg-[#E6F4EA] px-3.5 py-1.5 text-xs font-bold text-[#1B5E20] shadow-[2px_2px_0px_#061529]">
+					<svg
+						class="h-4 w-4 shrink-0"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.1"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+						<path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+					</svg>
+					<span>Sustainable Packing &bull; Safer Planet</span>
+				</span>
+
 				<a
 					href="#rfq"
 					class="inline-flex items-center gap-2 rounded-md border-2 border-white bg-steel-500 px-5 py-3 text-sm font-bold text-white shadow-[3px_3px_0px_#061529] transition-all hover:bg-steel-400 hover:-translate-x-0.5 hover:-translate-y-0.5"
 				>
-					<span>Request Custom Crating Spec</span>
+					<span>Request Safe Packing Quote</span>
 					<svg
 						class="h-4 w-4"
 						viewBox="0 0 20 20"
@@ -56,97 +63,120 @@ const quickSpecs = [
 			</div>
 		</div>
 
-		<!-- Visual Showcase Frame -->
-		<div class="reveal neo-card-dark mt-12 overflow-hidden rounded-xl bg-navy-950">
-			<div class="relative aspect-[16/9] max-h-[500px] w-full overflow-hidden">
+		<!-- Complete EV Packing Showcase Card -->
+		<figure class="reveal mt-12 overflow-hidden rounded-2xl border-2 border-[#2B3440] bg-white shadow-[6px_6px_0px_#0B2545]">
+			<!-- Top Label Header Bar -->
+			<figcaption class="flex flex-wrap items-center justify-between gap-2.5 border-b-2 border-[#2B3440]/15 bg-paper-soft px-4 py-2.5 sm:px-5">
+				<span class="font-mono text-[10.5px] font-bold tracking-[0.14em] text-navy-900 uppercase sm:text-[11px]">
+					FIG. 02 &bull; EV AUTO PACKING PROCESS
+				</span>
+				<div class="flex items-center gap-2.5">
+					<span class="inline-flex items-center gap-1.5 rounded-full border border-[#1B5E20]/30 bg-[#E6F4EA] px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-[0.08em] text-[#1B5E20] uppercase sm:text-[10.5px]">
+						<span class="h-1.5 w-1.5 rounded-full bg-[#1B5E20]" aria-hidden="true"></span>
+						<span>SAFE &amp; EXPORT READY</span>
+					</span>
+				</div>
+			</figcaption>
+
+			<!-- Full-Width Click-to-Zoom Infographic -->
+			<button
+				id="showcase-zoom-btn"
+				type="button"
+				class="group relative block w-full cursor-zoom-in bg-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-steel-500"
+				aria-label="Open full-size EV Auto Packing Process showcase"
+			>
 				<Image
-					src={evCratingImg}
-					alt="Electric three-wheeler secured inside a custom plywood export crate with timber wheel chocks, diagonal bracing, ratchet straps, and foam wrap"
-					class="h-full w-full object-cover"
-					widths={[640, 1024, 1440]}
+					src={evPackingShowcase}
+					alt="Complete 5-step EV auto packing process infographic showing vehicle inspection, positioning and wheel locking, protective wrapping, wooden crate enclosure, complete packing, packing details, key features, and dispatch logistics"
+					class="block h-auto w-full object-contain"
+					widths={[960, 1440, 2048]}
+					quality={90}
 					sizes="(max-width: 1280px) 100vw, 1216px"
 				/>
-				<div
-					class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent"
-					aria-hidden="true"
-				></div>
-				<div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 sm:bottom-6 sm:left-6 sm:right-6">
-					<span class="rounded border border-white/40 bg-navy-950/90 px-3 py-1.5 font-mono text-[11px] font-bold tracking-wider text-steel-100 uppercase backdrop-blur-sm">
-						Cutaway View &bull; Internal Chocking &amp; Plywood Framing
-					</span>
-					<span class="rounded border-2 border-charcoal bg-kraft px-3 py-1 text-xs font-bold text-navy-900 shadow-[2px_2px_0px_#061529]">
-						Zero-Shift Export Readiness
-					</span>
-				</div>
-			</div>
+				<span class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-charcoal bg-white/95 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-navy-900 uppercase opacity-95 shadow-[2px_2px_0px_#0B2545] transition-transform duration-200 group-hover:scale-105 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
+					<svg
+						class="h-3.5 w-3.5 text-steel-600"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<circle cx="11" cy="11" r="8"></circle>
+						<path d="m21 21-4.3-4.3M11 8v6M8 11h6"></path>
+					</svg>
+					<span>Click to Zoom</span>
+				</span>
+			</button>
+		</figure>
 
-			<dl class="grid grid-cols-1 divide-y divide-white/15 border-t-2 border-steel-400/50 bg-navy-950 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-				{
-					quickSpecs.map((spec) => (
-						<div class="px-5 py-4 sm:border-b sm:border-white/15 lg:border-b-0">
-							<dt class="font-mono text-[10.5px] font-bold tracking-[0.14em] text-steel-300 uppercase">
-								{spec.label}
-							</dt>
-							<dd class="mt-1 text-sm font-semibold text-white">{spec.value}</dd>
-						</div>
-					))
-				}
-			</dl>
-		</div>
-
-		<!-- 5-Step Horizontal Timeline with Forklift Illustration -->
-		<div class="mt-14">
-			<div class="flex flex-wrap items-center justify-between gap-4">
-				<div class="flex items-center gap-3">
-					<div class="group flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border-2 border-white bg-paper-soft p-1.5 shadow-[3px_3px_0px_#1D6FA5] transition-transform duration-300 hover:rotate-3 hover:scale-105">
-						<Image
-							src={forkliftGreyIcon}
-							alt="Industrial pallet forklift illustration"
-							class="h-full w-full object-contain mix-blend-multiply"
-							widths={[112, 166]}
-							sizes="56px"
-						/>
-					</div>
-					<div>
-						<p class="font-mono text-xs font-bold tracking-[0.16em] text-steel-300 uppercase">
-							5-Step Crating Workflow
-						</p>
-						<p class="mt-0.5 text-sm text-slate-300">
-							Engineered immobilization &amp; forklift-safe enclosure sequence.
-						</p>
-					</div>
-				</div>
-			</div>
-
-			<ol class="relative mt-8 grid grid-cols-1 gap-5 lg:grid-cols-5 lg:gap-4">
-				<!-- Horizontal connector line on desktop -->
-				<div
-					class="pointer-events-none absolute top-5 right-[10%] left-[10%] hidden h-0.5 bg-steel-400/70 lg:block"
-					aria-hidden="true"
-				></div>
-
-				<!-- Vertical connector line on mobile -->
-				<div
-					class="pointer-events-none absolute top-5 bottom-5 left-5 w-0.5 bg-steel-400/50 lg:hidden"
-					aria-hidden="true"
-				></div>
-
-				{
-					EV_CRATING_STEPS.map((item, idx) => (
-						<li
-							class={`reveal ${idx === 1 ? 'reveal-delay-1' : idx === 2 ? 'reveal-delay-2' : idx >= 3 ? 'reveal-delay-3' : ''} relative flex gap-4 lg:flex-col lg:gap-0`}
-						>
-							<div class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-charcoal bg-kraft font-mono text-xs font-bold text-navy-900 shadow-[2px_2px_0px_#1D6FA5]">
-								{item.step}
-							</div>
-							<div class="flex-1 rounded-xl border-2 border-white/25 bg-navy-950/75 p-4 transition-colors hover:border-steel-300 hover:bg-navy-800/70 lg:mt-5 lg:p-5">
-								<h3 class="font-heading text-base font-bold text-white">{item.title}</h3>
-								<p class="mt-2 text-sm leading-relaxed text-slate-300">{item.detail}</p>
-							</div>
-						</li>
-					))
-				}
-			</ol>
-		</div>
+		<p class="mt-4 text-center font-mono text-[10.5px] font-medium tracking-[0.12em] text-slate-300 uppercase sm:hidden">
+			Tap image above to zoom &amp; read all details
+		</p>
 	</div>
+
+	<!-- Accessible Full-Size Lightbox Modal -->
+	<dialog
+		id="showcase-lightbox"
+		class="m-auto max-h-[94vh] w-[96vw] max-w-[1440px] rounded-2xl border-2 border-charcoal bg-white p-0 shadow-2xl backdrop:bg-navy-950/85 backdrop:backdrop-blur-xs"
+		aria-label="Full-size EV Auto Packing Process view"
+	>
+		<div class="flex items-center justify-between border-b-2 border-charcoal/15 bg-paper-soft px-4 py-2.5 sm:px-5">
+			<span class="font-mono text-[11px] font-bold tracking-[0.12em] text-navy-900 uppercase">
+				FIG. 02 &bull; EV AUTO PACKING PROCESS (FULL VIEW)
+			</span>
+			<button
+				id="showcase-lightbox-close"
+				type="button"
+				class="inline-flex items-center gap-1.5 rounded-md border-2 border-charcoal bg-white px-3 py-1 text-xs font-bold text-navy-900 shadow-[2px_2px_0px_#0B2545] transition-colors hover:bg-kraft"
+				aria-label="Close full-size image view"
+			>
+				<span>Close</span>
+				<svg
+					class="h-3.5 w-3.5"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.4"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<path d="M6 6l12 12M18 6L6 18"></path>
+				</svg>
+			</button>
+		</div>
+		<div class="overflow-auto p-2 sm:p-4">
+			<Image
+				src={evPackingShowcase}
+				alt="Full-resolution EV auto packing process showcase"
+				class="block h-auto w-full min-w-[680px] object-contain sm:min-w-0"
+				widths={[1440, 2048, 2688]}
+				quality={92}
+				sizes="96vw"
+			/>
+		</div>
+	</dialog>
 </section>
+
+<script>
+	const zoomBtn = document.getElementById('showcase-zoom-btn');
+	const lightbox = document.getElementById('showcase-lightbox') as HTMLDialogElement | null;
+	const closeBtn = document.getElementById('showcase-lightbox-close');
+
+	zoomBtn?.addEventListener('click', () => {
+		lightbox?.showModal();
+	});
+
+	closeBtn?.addEventListener('click', () => {
+		lightbox?.close();
+	});
+
+	// Close when clicking the backdrop outside the modal frame
+	lightbox?.addEventListener('click', (event) => {
+		if (event.target === lightbox) {
+			lightbox.close();
+		}
+	});
+</script>

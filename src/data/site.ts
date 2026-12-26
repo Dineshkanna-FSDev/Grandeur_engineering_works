@@ -81,28 +81,28 @@ export const CAPABILITIES = [
 export const EV_CRATING_STEPS = [
 	{
 		step: '01',
-		title: 'Inspection',
-		detail: 'Incoming vehicle visual check, dimension capture, accessory inventory, and load-point mapping.',
+		title: 'EV / Cargo Inspection',
+		detail: 'Visual check and cleaning before packing.',
 	},
 	{
 		step: '02',
-		title: 'Wheel Locking & Chocks',
-		detail: 'Solid timber wheel chocks, heavy-duty strapping, and floor blocking eliminate movement during transit.',
+		title: 'Positioning & Wheel Locking',
+		detail: 'Secured on a wooden base with wheel chocks and straps.',
 	},
 	{
 		step: '03',
-		title: 'Protective Foam & Wrap',
-		detail: 'Multi-layer foam sheets, bubble wrap, and edge guards shield painted panels, glass, and EV controls.',
+		title: 'Protective Wrapping',
+		detail: 'Foam, bubble wrap, and edge guards against scratches.',
 	},
 	{
 		step: '04',
 		title: 'Wooden Crate Enclosure',
-		detail: 'Engineered plywood panels with reinforced battens and bolted structural bracing for stackable safety.',
+		detail: 'High-strength side panels, top cover, and ventilation (as required).',
 	},
 	{
 		step: '05',
-		title: 'Labeling & Dispatch',
-		detail: 'Clear handling marks, orientation icons, shipment IDs, and final dispatch verification for export or domestic freight.',
+		title: 'Labeling & Safe Dispatch',
+		detail: 'Handling marks, orientation icons, and ready for transport.',
 	},
 ] as const;
 
