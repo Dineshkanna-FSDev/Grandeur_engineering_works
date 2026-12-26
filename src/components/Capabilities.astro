@@ -3,33 +3,42 @@ import { Image } from 'astro:assets';
 import packagingImg from '../assets/capability-packaging.jpg';
 import machiningImg from '../assets/capability-machining.jpg';
 import fabricationImg from '../assets/capability-fabrication.jpg';
+import craneCrateIcon from '../assets/crane-crate.png';
+import robotArmIcon from '../assets/robot-arm.png';
+import factoryIcon from '../assets/factory.png';
 import { CAPABILITIES } from '../data/site';
 
 const images = {
 	packaging: {
 		src: packagingImg,
 		alt: 'Custom-built export plywood boxes, slatted wooden crates, pallets, and skids in a modern factory bay',
+		icon: craneCrateIcon,
+		iconAlt: 'Overhead crane lifting wooden crate illustration',
 	},
 	components: {
 		src: machiningImg,
 		alt: 'CNC machining center precision milling a stainless steel mechanical component',
+		icon: robotArmIcon,
+		iconAlt: 'Automated robotic arms machining illustration',
 	},
 	custom: {
 		src: fabricationImg,
 		alt: 'Welded structural steel bracket and mechanical frame sub-assembly mounted on a precision fixture table',
+		icon: factoryIcon,
+		iconAlt: 'Industrial manufacturing factory illustration',
 	},
 } as const;
 ---
 
-<section id="capabilities" class="border-b border-slate-border bg-surface py-20 sm:py-24 lg:py-28">
+<section id="capabilities" class="bg-drafting-dots-kraft border-b-2 border-charcoal py-20 sm:py-24 lg:py-28">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<!-- Section Header -->
-		<div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+		<div class="reveal flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
 			<div class="max-w-2xl">
-				<p class="font-mono text-xs font-semibold tracking-[0.16em] text-steel-600 uppercase">
+				<span class="kraft-pill px-3 py-1 font-mono text-[11px] font-bold tracking-[0.14em] uppercase">
 					01 / Core Capabilities
-				</p>
-				<h2 class="mt-2.5 font-heading text-3xl font-bold text-navy-900 sm:text-4xl">
+				</span>
+				<h2 class="mt-3.5 font-heading text-3xl font-bold text-navy-900 sm:text-4xl">
 					Three Solution Pillars
 				</h2>
 				<p class="mt-3 text-base leading-relaxed text-ink-muted sm:text-[17px]">
@@ -39,7 +48,7 @@ const images = {
 			</div>
 			<a
 				href="#rfq"
-				class="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-steel-600 transition-colors hover:text-navy-900"
+				class="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-navy-900 underline decoration-steel-500 decoration-2 underline-offset-4 transition-colors hover:text-steel-600"
 			>
 				<span>Discuss your drawing or spec</span>
 				<svg
@@ -47,7 +56,7 @@ const images = {
 					viewBox="0 0 20 20"
 					fill="none"
 					stroke="currentColor"
-					stroke-width="2"
+					stroke-width="2.2"
 					stroke-linecap="round"
 					stroke-linejoin="round"
 					aria-hidden="true"
@@ -57,46 +66,61 @@ const images = {
 			</a>
 		</div>
 
-		<!-- 3-Column Capability Cards -->
-		<div class="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3">
+		<!-- 3-Column Neo-Industrial Capability Cards with Pinned Overlapping Icons -->
+		<div class="mt-16 grid grid-cols-1 gap-x-7 gap-y-12 lg:grid-cols-3 lg:gap-y-8">
 			{
-				CAPABILITIES.map((cap) => {
-					const image = images[cap.id];
+				CAPABILITIES.map((cap, idx) => {
+					const asset = images[cap.id];
+					const delayClass = idx === 1 ? 'reveal-delay-1' : idx === 2 ? 'reveal-delay-2' : '';
 					return (
-						<article class="group flex flex-col overflow-hidden rounded-xl border border-slate-border bg-white shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-border-strong hover:shadow-[var(--shadow-card-hover)]">
-							<div class="relative aspect-[4/3] overflow-hidden bg-navy-900">
+						<article
+							class={`reveal ${delayClass} neo-card neo-card-interactive group relative flex flex-col rounded-xl bg-white`}
+						>
+							<!-- Pinned Isometric Icon overlapping Top-Right Corner -->
+							<div class="pointer-events-none absolute -top-7 right-3 z-20 flex h-16 w-16 items-center justify-center rounded-xl border-2 border-charcoal bg-paper-soft p-1.5 shadow-[3px_3px_0px_#0B2545] transition-transform duration-300 ease-out group-hover:rotate-3 group-hover:scale-105 sm:-top-8 sm:right-4 sm:h-[4.75rem] sm:w-[4.75rem]">
 								<Image
-									src={image.src}
-									alt={image.alt}
+									src={asset.icon}
+									alt={asset.iconAlt}
+									class="h-full w-full object-contain mix-blend-multiply"
+									widths={[120, 175]}
+									sizes="76px"
+								/>
+							</div>
+
+							<!-- Framed Industrial Photo -->
+							<div class="relative aspect-[4/3] overflow-hidden rounded-t-[10px] border-b-2 border-charcoal bg-navy-900">
+								<Image
+									src={asset.src}
+									alt={asset.alt}
 									class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
 									widths={[480, 720, 960]}
 									sizes="(max-width: 1024px) 100vw, 33vw"
 								/>
-								<span class="absolute top-3.5 left-3.5 rounded bg-navy-950/85 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-white backdrop-blur-sm">
+								<span class="absolute top-3.5 left-3.5 rounded border border-charcoal bg-kraft px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider text-navy-900 shadow-[2px_2px_0px_#0B2545]">
 									{cap.code}
 								</span>
 							</div>
 
 							<div class="flex flex-1 flex-col p-6 sm:p-7">
-								<p class="font-mono text-[11px] font-semibold tracking-[0.12em] text-steel-600 uppercase">
+								<p class="font-mono text-[11px] font-bold tracking-[0.12em] text-steel-600 uppercase">
 									{cap.tagline}
 								</p>
-								<h3 class="mt-2 font-heading text-xl font-bold text-navy-900 sm:text-[22px]">
+								<h3 class="mt-1.5 font-heading text-xl font-bold text-navy-900 sm:text-[22px]">
 									{cap.title}
 								</h3>
 								<p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
 									{cap.description}
 								</p>
 
-								<ul class="mt-5 space-y-2.5 border-t border-slate-border pt-5">
+								<ul class="mt-5 space-y-2.5 border-t-2 border-dashed border-slate-border pt-5">
 									{cap.highlights.map((point) => (
-										<li class="flex items-start gap-2.5 text-sm text-ink">
+										<li class="flex items-start gap-2.5 text-sm font-medium text-ink">
 											<svg
-												class="mt-0.5 h-4 w-4 shrink-0 text-steel-500"
+												class="mt-0.5 h-4 w-4 shrink-0 text-steel-600"
 												viewBox="0 0 20 20"
 												fill="none"
 												stroke="currentColor"
-												stroke-width="2.2"
+												stroke-width="2.4"
 												stroke-linecap="round"
 												stroke-linejoin="round"
 												aria-hidden="true"
@@ -108,13 +132,13 @@ const images = {
 									))}
 								</ul>
 
-								<div class="mt-6 flex items-center justify-between border-t border-slate-border pt-4">
-									<span class="text-xs font-semibold tracking-wide text-ink-subtle uppercase">
+								<div class="mt-6 flex items-center justify-between border-t-2 border-charcoal/15 pt-4">
+									<span class="rounded-full border border-charcoal/60 bg-kraft px-2.5 py-0.5 text-[10.5px] font-bold tracking-wide text-navy-900 uppercase">
 										{cap.metric}
 									</span>
 									<a
 										href="#rfq"
-										class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 transition-colors hover:text-steel-500"
+										class="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 transition-colors hover:text-steel-600"
 									>
 										<span>Inquire</span>
 										<svg
@@ -122,7 +146,7 @@ const images = {
 											viewBox="0 0 20 20"
 											fill="none"
 											stroke="currentColor"
-											stroke-width="2"
+											stroke-width="2.2"
 											stroke-linecap="round"
 											stroke-linejoin="round"
 											aria-hidden="true"

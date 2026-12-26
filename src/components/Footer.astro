@@ -1,41 +1,31 @@
 ---
+import { Image } from 'astro:assets';
+import logoImg from '../assets/grandeur_logo.png';
 import { NAV_LINKS, SITE, TICKER_ITEMS } from '../data/site';
 
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="border-t border-white/10 bg-navy-950 text-slate-300">
+<footer class="border-t-2 border-charcoal bg-navy-950 text-slate-300">
 	<div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
 		<div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
-			<!-- Brand Column -->
+			<!-- Brand Column with Circular Logo -->
 			<div class="lg:col-span-5">
-				<a href="#top" class="inline-flex items-center gap-3">
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						viewBox="0 0 40 40"
-						fill="none"
-						class="h-9 w-9 shrink-0"
-						aria-hidden="true"
-					>
-						<rect width="40" height="40" rx="8" fill="#0B2545" stroke="#1D6FA5" stroke-width="1.5"></rect>
-						<path
-							d="M20 6L32 13V27L20 34L8 27V13L20 6Z"
-							stroke="#1D6FA5"
-							stroke-width="2.2"
-							stroke-linejoin="round"
-						></path>
-						<path
-							d="M24.5 16H17.25C16.007 16 15 17.007 15 18.25V21.75C15 22.993 16.007 24 17.25 24H24.5V20H20.25"
-							stroke="#FFFFFF"
-							stroke-width="2.5"
-							stroke-linecap="square"
-						></path>
-					</svg>
+				<a href="#top" class="group inline-flex items-center gap-3.5">
+					<div class="h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-steel-300 bg-white shadow-[3px_3px_0px_#1D6FA5] transition-transform duration-200 group-hover:scale-105">
+						<Image
+							src={logoImg}
+							alt={`${SITE.name} logo`}
+							class="h-full w-full object-cover"
+							widths={[96, 144]}
+							sizes="48px"
+						/>
+					</div>
 					<div class="flex flex-col leading-none">
 						<span class="font-heading text-base font-bold tracking-[0.06em] text-white">
 							GRANDEUR
 						</span>
-						<span class="mt-0.5 text-[10.5px] font-semibold tracking-[0.16em] text-steel-300 uppercase">
+						<span class="mt-0.5 text-[10.5px] font-bold tracking-[0.16em] text-steel-300 uppercase">
 							Engineering Works
 						</span>
 					</div>
@@ -46,7 +36,7 @@ const currentYear = new Date().getFullYear();
 					solutions built around your drawings and application requirements.
 				</p>
 
-				<p class="mt-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-steel-300 uppercase">
+				<p class="mt-4 font-mono text-[11px] font-bold tracking-[0.14em] text-steel-300 uppercase">
 					{TICKER_ITEMS.join(' • ')}
 				</p>
 			</div>
@@ -72,7 +62,9 @@ const currentYear = new Date().getFullYear();
 				<h3 class="font-heading text-sm font-bold tracking-wider text-white uppercase">Contact</h3>
 				<dl class="mt-4 space-y-3 text-sm">
 					<div>
-						<dt class="font-mono text-[10.5px] tracking-[0.12em] text-steel-300 uppercase">Phone</dt>
+						<dt class="font-mono text-[10.5px] font-bold tracking-[0.12em] text-steel-300 uppercase">
+							Phone
+						</dt>
 						<dd class="mt-0.5">
 							<a href={SITE.phoneHref} class="font-medium text-white hover:text-steel-300">
 								{SITE.phoneDisplay}
@@ -80,7 +72,9 @@ const currentYear = new Date().getFullYear();
 						</dd>
 					</div>
 					<div>
-						<dt class="font-mono text-[10.5px] tracking-[0.12em] text-steel-300 uppercase">Email</dt>
+						<dt class="font-mono text-[10.5px] font-bold tracking-[0.12em] text-steel-300 uppercase">
+							Email
+						</dt>
 						<dd class="mt-0.5">
 							<a
 								href={`mailto:${SITE.email}`}
@@ -91,11 +85,13 @@ const currentYear = new Date().getFullYear();
 						</dd>
 					</div>
 					<div>
-						<dt class="font-mono text-[10.5px] tracking-[0.12em] text-steel-300 uppercase">Address</dt>
+						<dt class="font-mono text-[10.5px] font-bold tracking-[0.12em] text-steel-300 uppercase">
+							Address
+						</dt>
 						<dd class="mt-0.5 text-slate-300">{SITE.address}</dd>
 					</div>
 					<div>
-						<dt class="font-mono text-[10.5px] tracking-[0.12em] text-steel-300 uppercase">
+						<dt class="font-mono text-[10.5px] font-bold tracking-[0.12em] text-steel-300 uppercase">
 							Business Hours
 						</dt>
 						<dd class="mt-0.5 text-slate-300">{SITE.hours}</dd>
@@ -105,7 +101,7 @@ const currentYear = new Date().getFullYear();
 		</div>
 
 		<!-- Bottom Bar -->
-		<div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+		<div class="mt-12 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
 			<p>&copy; {currentYear} {SITE.name}. All rights reserved.</p>
 			<p>{SITE.region}</p>
 		</div>

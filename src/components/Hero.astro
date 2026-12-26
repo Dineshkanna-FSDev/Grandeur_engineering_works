@@ -1,126 +1,162 @@
 ---
 import { Image } from 'astro:assets';
-import heroImage from '../assets/hero-engineering.jpg';
+import warehouseScene from '../assets/warehouse-scene2.png';
+import boltsImg from '../assets/bolts.png';
 import { SITE, TICKER_ITEMS } from '../data/site';
 
-// Repeat marquee sequence enough times for seamless infinite scrolling across ultrawide screens
 const marqueeSequence = [...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS];
 ---
 
-<section id="top" class="relative overflow-hidden bg-navy-950 text-white">
-	<!-- Full-bleed background photography with architectural navy overlay -->
-	<div class="absolute inset-0">
-		<Image
-			src={heroImage}
-			alt="Precision CNC machined stainless steel flanges, shafts, and gears inside a modern manufacturing facility"
-			class="h-full w-full object-cover object-[72%_center] opacity-85"
-			widths={[640, 1024, 1440, 1920]}
-			sizes="100vw"
-			loading="eager"
-			fetchpriority="high"
-		/>
-		<div
-			class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/82 to-navy-950/40"
-			aria-hidden="true"
-		></div>
-		<div
-			class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/35"
-			aria-hidden="true"
-		></div>
-		<div class="bg-engineering-grid absolute inset-0 opacity-60" aria-hidden="true"></div>
+<section id="top" class="bg-drafting-dots relative overflow-hidden">
+	<!-- Decorative Drafting Corner Coordinate Label (desktop only) -->
+	<div
+		class="pointer-events-none absolute top-5 right-8 hidden font-mono text-[10px] font-semibold tracking-[0.18em] text-charcoal/40 uppercase xl:block"
+		aria-hidden="true"
+	>
+		DWG-GEW-001 // 11.0168° N, 76.9558° E
 	</div>
 
-	<!-- Hero Content -->
-	<div class="relative mx-auto max-w-7xl px-4 pt-20 pb-16 sm:px-6 sm:pt-28 sm:pb-24 lg:px-8 lg:pt-32 lg:pb-24">
-		<div class="max-w-2xl">
-			<div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-steel-400/35 bg-navy-900/75 px-3.5 py-1.5 backdrop-blur-sm">
-				<span class="h-2 w-2 rounded-full bg-steel-400" aria-hidden="true"></span>
-				<span class="text-[11px] font-semibold tracking-[0.14em] text-steel-100 uppercase sm:text-xs">
-					Coimbatore, Tamil Nadu &bull; B2B Engineering Partner
-				</span>
+	<div class="relative mx-auto max-w-7xl px-4 pt-12 pb-14 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8 lg:pt-20 lg:pb-20">
+		<div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+			<!-- Left Column: Typography & CTAs -->
+			<div class="relative lg:col-span-6">
+				<!-- Floating Bolts Accent tucked playfully near top-left badge -->
+				<div
+					class="animate-float-delayed pointer-events-none absolute -top-9 -left-6 z-10 hidden w-16 select-none sm:block md:-left-10 md:w-20"
+					aria-hidden="true"
+				>
+					<Image
+						src={boltsImg}
+						alt=""
+						class="h-auto w-full -rotate-12 mix-blend-multiply drop-shadow-[0_2px_2px_rgba(11,37,69,0.08)]"
+						widths={[80, 120]}
+						sizes="80px"
+						loading="eager"
+					/>
+				</div>
+
+				<!-- Kraft Beige Badge -->
+				<div class="kraft-pill relative z-20 mb-6 px-3.5 py-1.5 sm:ml-6">
+					<span class="h-2 w-2 rounded-full border border-charcoal bg-steel-500" aria-hidden="true"></span>
+					<span class="font-mono text-[10.5px] font-bold tracking-[0.12em] text-navy-900 uppercase sm:text-[11px]">
+						Precision Engineering &amp; Packing
+					</span>
+				</div>
+
+				<h1 class="font-heading text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl lg:text-[3.65rem] lg:leading-[1.06]">
+					{SITE.tagline}
+				</h1>
+
+				<p class="mt-5 max-w-xl text-lg font-semibold leading-relaxed text-steel-700 sm:text-xl">
+					{SITE.subtitle}
+				</p>
+
+				<p class="mt-3.5 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
+					Built around customer drawings, samples, dimensions, and transit conditions — reliable
+					execution for procurement, engineering, and operations teams.
+				</p>
+
+				<!-- Dual Neo-Industrial CTAs -->
+				<div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+					<a
+						href="#rfq"
+						class="neo-btn-primary inline-flex items-center justify-center gap-2.5 rounded-md px-6 py-3.5 text-sm font-bold sm:text-[15px]"
+					>
+						<span>Request a Quote</span>
+						<svg
+							class="h-4 w-4"
+							viewBox="0 0 20 20"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M4 10h12m-5-5 5 5-5 5"></path>
+						</svg>
+					</a>
+
+					<a
+						href={SITE.whatsappUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="neo-btn-secondary inline-flex items-center justify-center gap-2.5 rounded-md px-6 py-3.5 text-sm font-bold sm:text-[15px]"
+					>
+						<svg
+							class="h-4 w-4 shrink-0 text-[#16A34A]"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<path
+								d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.21c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.15-.19-1.18-1.57-1.18-2.99s.74-2.12 1-2.41c.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"
+							></path>
+						</svg>
+						<span>WhatsApp {SITE.phoneDisplay}</span>
+					</a>
+				</div>
+
+				<!-- Drafting-Style Spec Strip -->
+				<dl class="mt-10 grid max-w-lg grid-cols-3 divide-x-2 divide-charcoal/20 rounded-lg border-2 border-charcoal bg-paper-soft shadow-[4px_4px_0px_#0B2545]">
+					<div class="px-3.5 py-3 sm:px-5 sm:py-3.5">
+						<dt class="font-mono text-[10px] font-bold tracking-[0.12em] text-steel-600 uppercase">
+							Pillars
+						</dt>
+						<dd class="mt-0.5 font-heading text-lg font-bold text-navy-900 sm:text-xl">03 Core</dd>
+					</div>
+					<div class="px-3.5 py-3 sm:px-5 sm:py-3.5">
+						<dt class="font-mono text-[10px] font-bold tracking-[0.12em] text-steel-600 uppercase">
+							Inspection
+						</dt>
+						<dd class="mt-0.5 font-heading text-lg font-bold text-navy-900 sm:text-xl">04 Gates</dd>
+					</div>
+					<div class="px-3.5 py-3 sm:px-5 sm:py-3.5">
+						<dt class="font-mono text-[10px] font-bold tracking-[0.12em] text-steel-600 uppercase">
+							Open
+						</dt>
+						<dd class="mt-0.5 font-heading text-lg font-bold text-navy-900 sm:text-xl">Mon–Sat</dd>
+					</div>
+				</dl>
 			</div>
 
-			<h1 class="font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]">
-				{SITE.tagline}
-			</h1>
+			<!-- Right Column: Isometric Warehouse Scene with Clean Drafting Frame & Float -->
+			<div class="relative mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none">
+				<div class="animate-float relative rounded-2xl border-2 border-charcoal bg-white p-3 shadow-[6px_6px_0px_#0B2545] sm:p-4">
+					<!-- Subtle Blueprint Corner Ticks -->
+					<span class="pointer-events-none absolute top-2.5 left-2.5 font-mono text-[9.5px] font-bold tracking-widest text-steel-600 uppercase">
+						FIG. 01
+					</span>
+					<span class="pointer-events-none absolute top-2.5 right-2.5 font-mono text-[9.5px] font-bold tracking-widest text-ink-subtle uppercase">
+						ISO / DISPATCH
+					</span>
 
-			<p class="mt-5 max-w-xl text-lg font-medium leading-relaxed text-slate-200 sm:text-xl">
-				{SITE.subtitle}
-			</p>
-
-			<p class="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-				Built around customer drawings, samples, dimensions, and transit conditions — reliable
-				execution for procurement, engineering, and operations teams.
-			</p>
-
-			<!-- Dual CTAs -->
-			<div class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-				<a
-					href="#rfq"
-					class="inline-flex items-center justify-center gap-2.5 rounded-md bg-steel-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-navy-950/30 transition-all hover:bg-steel-400 sm:text-[15px]"
-				>
-					<span>Request a Quote</span>
-					<svg
-						class="h-4 w-4"
-						viewBox="0 0 20 20"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M4 10h12m-5-5 5 5-5 5"></path>
-					</svg>
-				</a>
-
-				<a
-					href={SITE.whatsappUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex items-center justify-center gap-2.5 rounded-md border border-white/25 bg-navy-900/60 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-white/45 hover:bg-white/10 sm:text-[15px]"
-				>
-					<svg
-						class="h-4 w-4 shrink-0 text-[#4ADE80]"
-						viewBox="0 0 24 24"
-						fill="currentColor"
-						aria-hidden="true"
-					>
-						<path
-							d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.21c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.15-.19-1.18-1.57-1.18-2.99s.74-2.12 1-2.41c.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"
-						></path>
-					</svg>
-					<span>WhatsApp {SITE.phoneDisplay}</span>
-				</a>
+					<div class="relative overflow-hidden rounded-xl bg-white pt-4">
+						<Image
+							src={warehouseScene}
+							alt="Isometric warehouse illustration showing export pallets, loading dock, forklift, worker, and dispatch truck"
+							class="mx-auto h-auto w-full max-w-[540px] object-contain"
+							widths={[480, 760, 1024]}
+							sizes="(max-width: 1024px) 92vw, 48vw"
+							loading="eager"
+							fetchpriority="high"
+						/>
+						<!-- Clean Kraft Badge covering tiny bottom-right corner mark -->
+						<div class="absolute right-2 bottom-2 inline-flex items-center gap-1.5 rounded-full border-2 border-charcoal bg-kraft px-3 py-1 shadow-[2px_2px_0px_#0B2545]">
+							<span class="h-1.5 w-1.5 rounded-full bg-steel-500" aria-hidden="true"></span>
+							<span class="font-mono text-[10px] font-bold tracking-[0.1em] text-navy-900 uppercase">
+								Coimbatore Dispatch
+							</span>
+						</div>
+					</div>
+				</div>
 			</div>
-
-			<!-- Quiet Industrial Proof Bar -->
-			<dl class="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-7 sm:gap-8">
-				<div>
-					<dt class="font-mono text-[10px] font-medium tracking-[0.14em] text-steel-300 uppercase sm:text-[11px]">
-						Pillars
-					</dt>
-					<dd class="mt-1 font-heading text-lg font-bold text-white sm:text-xl">03 Core</dd>
-				</div>
-				<div class="border-l border-white/15 pl-4 sm:pl-6">
-					<dt class="font-mono text-[10px] font-medium tracking-[0.14em] text-steel-300 uppercase sm:text-[11px]">
-						Inspection
-					</dt>
-					<dd class="mt-1 font-heading text-lg font-bold text-white sm:text-xl">04 Gates</dd>
-				</div>
-				<div class="border-l border-white/15 pl-4 sm:pl-6">
-					<dt class="font-mono text-[10px] font-medium tracking-[0.14em] text-steel-300 uppercase sm:text-[11px]">
-						Availability
-					</dt>
-					<dd class="mt-1 font-heading text-lg font-bold text-white sm:text-xl">Mon–Sat</dd>
-				</div>
-			</dl>
 		</div>
 	</div>
 
 	<!-- Sleek Capabilities Ticker / Marquee -->
 	<div
-		class="relative overflow-hidden border-t border-b border-white/10 bg-navy-900/95 py-3.5"
+		class="relative overflow-hidden border-t-2 border-b-2 border-charcoal bg-navy-900 py-3.5"
 		aria-label="Core engineering disciplines"
 	>
 		<div class="animate-marquee items-center">
@@ -129,10 +165,10 @@ const marqueeSequence = [...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS];
 					<div class="flex shrink-0 items-center" aria-hidden={dup === 1 ? 'true' : undefined}>
 						{marqueeSequence.map((item) => (
 							<span class="flex items-center">
-								<span class="px-6 font-heading text-xs font-semibold tracking-[0.22em] text-slate-100 uppercase sm:px-8 sm:text-[13px]">
+								<span class="px-6 font-heading text-xs font-bold tracking-[0.2em] text-white uppercase sm:px-8 sm:text-[13px]">
 									{item}
 								</span>
-								<span class="h-1.5 w-1.5 rounded-full bg-steel-400" aria-hidden="true"></span>
+								<span class="h-2 w-2 rounded-sm border border-white/60 bg-steel-400" aria-hidden="true"></span>
 							</span>
 						))}
 					</div>

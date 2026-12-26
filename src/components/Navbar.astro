@@ -1,44 +1,35 @@
 ---
+import { Image } from 'astro:assets';
+import logoImg from '../assets/grandeur_logo.png';
 import { NAV_LINKS, SITE } from '../data/site';
 ---
 
 <header
 	id="site-header"
-	class="sticky top-0 z-40 w-full border-b border-slate-border/90 bg-white/95 backdrop-blur-md transition-shadow duration-200"
+	class="sticky top-0 z-40 w-full border-b-2 border-charcoal bg-paper/95 backdrop-blur-md transition-shadow duration-200"
 >
 	<div class="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-		<!-- Brand Mark + Wordmark -->
+		<!-- Brand Circular Logo + Wordmark -->
 		<a
 			href="#top"
 			class="group flex items-center gap-3 focus-visible:rounded-md"
 			aria-label={`${SITE.name} home`}
 		>
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				viewBox="0 0 40 40"
-				fill="none"
-				class="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
-				aria-hidden="true"
-			>
-				<rect width="40" height="40" rx="8" fill="#0B2545"></rect>
-				<path
-					d="M20 6L32 13V27L20 34L8 27V13L20 6Z"
-					stroke="#1D6FA5"
-					stroke-width="2.25"
-					stroke-linejoin="round"
-				></path>
-				<path
-					d="M24.5 16H17.25C16.007 16 15 17.007 15 18.25V21.75C15 22.993 16.007 24 17.25 24H24.5V20H20.25"
-					stroke="#FFFFFF"
-					stroke-width="2.6"
-					stroke-linecap="square"
-				></path>
-			</svg>
+			<div class="h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-charcoal bg-white shadow-[2px_2px_0px_#0B2545] transition-transform duration-200 group-hover:scale-105">
+				<Image
+					src={logoImg}
+					alt={`${SITE.name} logo`}
+					class="h-full w-full object-cover"
+					widths={[80, 120]}
+					sizes="40px"
+					loading="eager"
+				/>
+			</div>
 			<div class="flex flex-col leading-none">
 				<span class="font-heading text-[15px] font-bold tracking-[0.06em] text-navy-900 sm:text-base">
 					GRANDEUR
 				</span>
-				<span class="mt-0.5 text-[10px] font-semibold tracking-[0.16em] text-steel-600 uppercase sm:text-[10.5px]">
+				<span class="mt-0.5 text-[10px] font-bold tracking-[0.15em] text-steel-600 uppercase sm:text-[10.5px]">
 					Engineering Works
 				</span>
 			</div>
@@ -50,7 +41,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 				NAV_LINKS.map((link) => (
 					<a
 						href={link.href}
-						class="rounded-md px-3.5 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-surface hover:text-navy-900"
+						class="rounded-md px-3.5 py-2 text-sm font-semibold text-navy-900/80 transition-colors hover:bg-kraft hover:text-navy-900"
 					>
 						{link.label}
 					</a>
@@ -62,7 +53,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 		<div class="flex items-center gap-2.5">
 			<a
 				href="#rfq"
-				class="hidden items-center gap-2 rounded-md bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-steel-500 sm:inline-flex"
+				class="neo-btn-primary hidden items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold sm:inline-flex"
 			>
 				<span>Request a Quote</span>
 				<svg
@@ -70,7 +61,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 					viewBox="0 0 20 20"
 					fill="none"
 					stroke="currentColor"
-					stroke-width="2"
+					stroke-width="2.2"
 					stroke-linecap="round"
 					stroke-linejoin="round"
 					aria-hidden="true"
@@ -82,7 +73,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 			<button
 				id="mobile-menu-toggle"
 				type="button"
-				class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-border bg-white text-navy-900 transition-colors hover:bg-surface lg:hidden"
+				class="inline-flex h-10 w-10 items-center justify-center rounded-md border-2 border-charcoal bg-white text-navy-900 shadow-[2px_2px_0px_#0B2545] transition-colors hover:bg-kraft lg:hidden"
 				aria-controls="mobile-menu"
 				aria-expanded="false"
 				aria-label="Open navigation menu"
@@ -93,7 +84,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
-					stroke-width="2"
+					stroke-width="2.2"
 					stroke-linecap="round"
 					aria-hidden="true"
 				>
@@ -105,7 +96,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
-					stroke-width="2"
+					stroke-width="2.2"
 					stroke-linecap="round"
 					aria-hidden="true"
 				>
@@ -118,7 +109,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 	<!-- Mobile Navigation Drawer -->
 	<div
 		id="mobile-menu"
-		class="hidden border-t border-slate-border bg-white lg:hidden"
+		class="hidden border-t-2 border-charcoal bg-paper-soft lg:hidden"
 		aria-label="Mobile navigation"
 	>
 		<div class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
@@ -126,16 +117,16 @@ import { NAV_LINKS, SITE } from '../data/site';
 				NAV_LINKS.map((link) => (
 					<a
 						href={link.href}
-						class="mobile-nav-link block rounded-md px-3.5 py-2.5 text-[15px] font-medium text-ink transition-colors hover:bg-surface hover:text-navy-900"
+						class="mobile-nav-link block rounded-md px-3.5 py-2.5 text-[15px] font-semibold text-navy-900 transition-colors hover:bg-kraft"
 					>
 						{link.label}
 					</a>
 				))
 			}
-			<div class="mt-4 grid grid-cols-1 gap-2.5 border-t border-slate-border pt-4 sm:grid-cols-2">
+			<div class="mt-4 grid grid-cols-1 gap-2.5 border-t-2 border-dashed border-slate-border pt-4 sm:grid-cols-2">
 				<a
 					href="#rfq"
-					class="mobile-nav-link inline-flex items-center justify-center gap-2 rounded-md bg-navy-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-steel-500"
+					class="mobile-nav-link neo-btn-primary inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-semibold"
 				>
 					Request a Quote
 				</a>
@@ -143,7 +134,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 					href={SITE.whatsappUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="mobile-nav-link inline-flex items-center justify-center gap-2 rounded-md border border-slate-border-strong bg-white px-4 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-surface"
+					class="mobile-nav-link neo-btn-secondary inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-semibold"
 				>
 					WhatsApp {SITE.phoneDisplay}
 				</a>
@@ -181,7 +172,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 		'scroll',
 		() => {
 			if (!header) return;
-			header.classList.toggle('shadow-sm', window.scrollY > 12);
+			header.classList.toggle('shadow-[0_4px_0_rgba(11,37,69,0.08)]', window.scrollY > 12);
 		},
 		{ passive: true },
 	);

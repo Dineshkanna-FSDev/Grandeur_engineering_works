@@ -1,48 +1,66 @@
 ---
+import { Image } from 'astro:assets';
+import conveyorIcon from '../assets/conveyor.png';
+import qcMagnifierIcon from '../assets/qc-magnifier.png';
+import globalMapIcon from '../assets/global-map.png';
 import { OPERATING_STAGES, QUALITY_GATES } from '../data/site';
 ---
 
-<section id="process" class="border-b border-slate-border bg-white py-20 sm:py-24 lg:py-28">
+<section id="process" class="bg-drafting-dots-kraft border-b-2 border-charcoal py-20 sm:py-24 lg:py-28">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<!-- Section Header -->
-		<div class="max-w-2xl">
-			<p class="font-mono text-xs font-semibold tracking-[0.16em] text-steel-600 uppercase">
-				04 / Execution &amp; Quality Mindset
-			</p>
-			<h2 class="mt-2.5 font-heading text-3xl font-bold text-navy-900 sm:text-4xl">
-				Structured From Requirement to Dispatch
-			</h2>
-			<p class="mt-3 text-base leading-relaxed text-ink-muted sm:text-[17px]">
-				A clear five-stage operating model backed by four disciplined quality gates so procurement
-				and engineering teams stay aligned at every milestone.
-			</p>
+		<!-- Section Header with Conveyor Illustration -->
+		<div class="reveal flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+			<div class="max-w-2xl">
+				<span class="kraft-pill px-3 py-1 font-mono text-[11px] font-bold tracking-[0.14em] uppercase">
+					04 / Execution &amp; Quality Mindset
+				</span>
+				<h2 class="mt-3.5 font-heading text-3xl font-bold text-navy-900 sm:text-4xl">
+					Structured From Requirement to Dispatch
+				</h2>
+				<p class="mt-3 text-base leading-relaxed text-ink-muted sm:text-[17px]">
+					A clear five-stage operating model backed by four disciplined quality gates so procurement
+					and engineering teams stay aligned at every milestone.
+				</p>
+			</div>
+
+			<div class="group hidden h-24 w-28 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal bg-white p-2 shadow-[4px_4px_0px_#0B2545] transition-transform duration-300 hover:-rotate-3 hover:scale-105 sm:flex">
+				<Image
+					src={conveyorIcon}
+					alt="Isometric conveyor production line illustration"
+					class="h-full w-full object-contain mix-blend-multiply"
+					widths={[140, 175]}
+					sizes="112px"
+				/>
+			</div>
 		</div>
 
 		<!-- Part 1: 5-Stage Operating Model -->
 		<div class="mt-12">
 			<div class="flex items-center gap-3">
-				<span class="h-px w-8 bg-steel-500" aria-hidden="true"></span>
-				<h3 class="font-mono text-xs font-semibold tracking-[0.14em] text-navy-900 uppercase">
+				<span class="h-0.5 w-8 bg-navy-900" aria-hidden="true"></span>
+				<h3 class="font-mono text-xs font-bold tracking-[0.14em] text-navy-900 uppercase">
 					5-Stage Operating Model
 				</h3>
 			</div>
 
-			<ol class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5 lg:gap-3">
+			<ol class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5 lg:gap-3.5">
 				{
 					OPERATING_STAGES.map((stage, idx) => (
-						<li class="relative flex flex-col">
-							<div class="flex h-full flex-col rounded-xl border border-slate-border bg-surface p-5 transition-colors hover:border-steel-300 hover:bg-steel-50/40">
+						<li
+							class={`reveal ${idx === 1 ? 'reveal-delay-1' : idx === 2 ? 'reveal-delay-2' : idx >= 3 ? 'reveal-delay-3' : ''} flex flex-col`}
+						>
+							<div class="neo-card neo-card-interactive flex h-full flex-col rounded-xl bg-white p-5">
 								<div class="flex items-center justify-between">
-									<span class="inline-flex h-8 w-8 items-center justify-center rounded-md bg-navy-900 font-mono text-xs font-bold text-white">
+									<span class="inline-flex h-8 w-8 items-center justify-center rounded-md border-2 border-charcoal bg-navy-900 font-mono text-xs font-bold text-white">
 										{stage.code}
 									</span>
 									{idx < OPERATING_STAGES.length - 1 && (
 										<svg
-											class="hidden h-5 w-5 text-steel-500 lg:block"
+											class="hidden h-5 w-5 text-steel-600 lg:block"
 											viewBox="0 0 20 20"
 											fill="none"
 											stroke="currentColor"
-											stroke-width="2"
+											stroke-width="2.4"
 											stroke-linecap="round"
 											stroke-linejoin="round"
 											aria-hidden="true"
@@ -60,18 +78,30 @@ import { OPERATING_STAGES, QUALITY_GATES } from '../data/site';
 			</ol>
 		</div>
 
-		<!-- Part 2: 4 Quality Gates -->
-		<div class="mt-16 rounded-2xl border border-slate-border bg-surface p-6 sm:p-8 lg:p-10">
-			<div class="flex flex-col gap-4 border-b border-slate-border pb-6 md:flex-row md:items-end md:justify-between">
-				<div>
-					<p class="font-mono text-xs font-semibold tracking-[0.14em] text-steel-600 uppercase">
-						4 Quality Gates
-					</p>
-					<h3 class="mt-1.5 font-heading text-2xl font-bold text-navy-900 sm:text-[1.7rem]">
-						Quality Starts Before Manufacturing
-					</h3>
+		<!-- Part 2: 4 Quality Gates with QC Magnifier Illustration -->
+		<div class="reveal neo-card mt-16 rounded-2xl bg-paper-soft p-6 sm:p-8 lg:p-10">
+			<div class="flex flex-col gap-6 border-b-2 border-dashed border-slate-border pb-6 lg:flex-row lg:items-center lg:justify-between">
+				<div class="flex items-center gap-4">
+					<div class="group flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal bg-white p-1.5 shadow-[3px_3px_0px_#0B2545] transition-transform duration-300 hover:rotate-3 hover:scale-105 sm:h-20 sm:w-20">
+						<Image
+							src={qcMagnifierIcon}
+							alt="Magnifying glass inspecting packaged box and precision hardware illustration"
+							class="h-full w-full object-contain mix-blend-multiply"
+							widths={[120, 175]}
+							sizes="80px"
+						/>
+					</div>
+					<div>
+						<p class="font-mono text-xs font-bold tracking-[0.14em] text-steel-600 uppercase">
+							4 Quality Gates
+						</p>
+						<h3 class="mt-1 font-heading text-2xl font-bold text-navy-900 sm:text-[1.7rem]">
+							Quality Starts Before Manufacturing
+						</h3>
+					</div>
 				</div>
-				<blockquote class="border-l-2 border-steel-500 pl-4 text-sm font-medium italic text-navy-900 md:max-w-sm">
+
+				<blockquote class="rounded-lg border-2 border-charcoal bg-kraft px-4 py-3 text-sm font-semibold italic text-navy-900 shadow-[2px_2px_0px_#0B2545] lg:max-w-sm">
 					&ldquo;Build to the requirement. Verify before delivery. Communicate clearly.&rdquo;
 				</blockquote>
 			</div>
@@ -79,17 +109,17 @@ import { OPERATING_STAGES, QUALITY_GATES } from '../data/site';
 			<div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
 				{
 					QUALITY_GATES.map((gate) => (
-						<article class="flex flex-col rounded-xl border border-slate-border bg-white p-5 transition-colors hover:border-steel-300">
+						<article class="flex flex-col rounded-xl border-2 border-charcoal bg-white p-5 shadow-[3px_3px_0px_#0B2545] transition-transform duration-200 hover:-translate-y-0.5">
 							<div class="flex items-center justify-between gap-2">
-								<span class="rounded bg-steel-50 px-2.5 py-1 font-mono text-[11px] font-bold tracking-wider text-steel-700">
+								<span class="rounded border border-charcoal bg-kraft px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider text-navy-900">
 									{gate.code}
 								</span>
 								<svg
-									class="h-4 w-4 text-steel-500"
+									class="h-4 w-4 text-steel-600"
 									viewBox="0 0 20 20"
 									fill="none"
 									stroke="currentColor"
-									stroke-width="2"
+									stroke-width="2.2"
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									aria-hidden="true"
@@ -105,10 +135,53 @@ import { OPERATING_STAGES, QUALITY_GATES } from '../data/site';
 				}
 			</div>
 
-			<p class="mt-6 text-xs text-ink-subtle">
+			<p class="mt-6 text-xs font-medium text-ink-subtle">
 				Note: Project-specific inspection plans, dimensional reports, and customer quality
 				documentation can be agreed during RFQ review.
 			</p>
+		</div>
+
+		<!-- Part 3: Export & Domestic Dispatch Highlight with Global Map Illustration -->
+		<div class="reveal neo-card group mt-10 grid grid-cols-1 items-center gap-6 rounded-2xl bg-white p-6 sm:p-8 lg:grid-cols-12">
+			<div class="flex justify-center lg:col-span-4 lg:justify-start">
+				<div class="flex h-36 w-full max-w-[260px] items-center justify-center rounded-xl border-2 border-charcoal bg-paper-soft p-3 shadow-[3px_3px_0px_#0B2545] transition-transform duration-300 group-hover:rotate-1 group-hover:scale-[1.03]">
+					<Image
+						src={globalMapIcon}
+						alt="Global export shipping map with cargo containers and dispatch routes illustration"
+						class="h-full w-full object-contain mix-blend-multiply"
+						widths={[220, 320]}
+						sizes="260px"
+					/>
+				</div>
+			</div>
+
+			<div class="lg:col-span-8">
+				<span class="kraft-pill px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.14em] uppercase">
+					Export &amp; Domestic Dispatch
+				</span>
+				<h3 class="mt-3 font-heading text-2xl font-bold text-navy-900">
+					Ready for Factory Floor to Port Container Loading
+				</h3>
+				<p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+					From local Tamil Nadu plant deliveries to long-haul domestic freight and export container
+					shipments, every package leaves with structural bracing, moisture-conscious wrapping
+					options, forklift clearance, and unmistakable handling stencils.
+				</p>
+				<div class="mt-5 flex flex-wrap gap-2.5">
+					<span class="rounded-md border border-charcoal bg-steel-50 px-3 py-1 text-xs font-bold text-navy-900">
+						Domestic Road Freight
+					</span>
+					<span class="rounded-md border border-charcoal bg-steel-50 px-3 py-1 text-xs font-bold text-navy-900">
+						Export Crate Bracing
+					</span>
+					<span class="rounded-md border border-charcoal bg-steel-50 px-3 py-1 text-xs font-bold text-navy-900">
+						Clear Stencil Marking
+					</span>
+					<span class="rounded-md border border-charcoal bg-steel-50 px-3 py-1 text-xs font-bold text-navy-900">
+						Coimbatore Dispatch Hub
+					</span>
+				</div>
+			</div>
 		</div>
 	</div>
 </section>

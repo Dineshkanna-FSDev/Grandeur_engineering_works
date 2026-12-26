@@ -2,13 +2,13 @@
 import { INDUSTRIES, WHY_PILLARS } from '../data/site';
 ---
 
-<section id="industries" class="border-b border-slate-border bg-surface py-20 sm:py-24 lg:py-28">
+<section id="industries" class="bg-drafting-dots border-b-2 border-charcoal py-20 sm:py-24 lg:py-28">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="max-w-2xl">
-			<p class="font-mono text-xs font-semibold tracking-[0.16em] text-steel-600 uppercase">
+		<div class="reveal max-w-2xl">
+			<span class="kraft-pill px-3 py-1 font-mono text-[11px] font-bold tracking-[0.14em] uppercase">
 				05 / Industries Served
-			</p>
-			<h2 class="mt-2.5 font-heading text-3xl font-bold text-navy-900 sm:text-4xl">
+			</span>
+			<h2 class="mt-3.5 font-heading text-3xl font-bold text-navy-900 sm:text-4xl">
 				Built for Industrial Supply Chains
 			</h2>
 			<p class="mt-3 text-base leading-relaxed text-ink-muted sm:text-[17px]">
@@ -17,48 +17,52 @@ import { INDUSTRIES, WHY_PILLARS } from '../data/site';
 			</p>
 		</div>
 
-		<!-- 6-Card Industry Grid -->
-		<div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+		<!-- 6-Card Neo-Industrial Industry Grid -->
+		<div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 			{
-				INDUSTRIES.map((industry) => (
-					<article class="group flex flex-col rounded-xl border border-slate-border bg-white p-6 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-steel-300 hover:shadow-[var(--shadow-card-hover)]">
+				INDUSTRIES.map((industry, idx) => (
+					<article
+						class={`reveal ${idx % 3 === 1 ? 'reveal-delay-1' : idx % 3 === 2 ? 'reveal-delay-2' : ''} neo-card neo-card-interactive group flex flex-col rounded-xl bg-white p-6`}
+					>
 						<div class="flex items-center justify-between">
-							<div class="flex h-11 w-11 items-center justify-center rounded-lg border border-steel-100 bg-steel-50 text-steel-600 transition-colors group-hover:bg-navy-900 group-hover:text-white group-hover:border-navy-900">
+							<div class="flex h-12 w-12 items-center justify-center rounded-lg border-2 border-charcoal bg-kraft text-navy-900 transition-all duration-300 group-hover:rotate-3 group-hover:bg-navy-900 group-hover:text-white">
 								{industry.icon === 'automotive' && (
-									<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 										<path d="M5 17h14M6 17l1.5-6h9L18 17M4 13h2m12 0h2M7.5 17a1.5 1.5 0 1 1-3 0m15 0a1.5 1.5 0 1 1-3 0M9 11l1.2-3h3.6L15 11" />
 									</svg>
 								)}
 								{industry.icon === 'wind' && (
-									<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 										<path d="M12 12v9M9 21h6M12 12 7 4.5M12 12l7.5-1.5M12 12l-1.5 7.5" />
 										<circle cx="12" cy="12" r="1.5" />
 									</svg>
 								)}
 								{industry.icon === 'power' && (
-									<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 										<path d="M13 2 4 14h7l-1 8 10-12h-7l1-8Z" />
 									</svg>
 								)}
 								{industry.icon === 'railways' && (
-									<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 										<rect x="6" y="3" width="12" height="14" rx="2" />
 										<path d="M6 11h12M9 21l2-4m4 4-2-4M9 14h.01M15 14h.01" />
 									</svg>
 								)}
 								{industry.icon === 'machining' && (
-									<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 										<circle cx="12" cy="12" r="3" />
 										<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
 									</svg>
 								)}
 								{industry.icon === 'engineering' && (
-									<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 										<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z" />
 									</svg>
 								)}
 							</div>
-							<span class="font-mono text-xs font-semibold text-ink-subtle">{industry.code}</span>
+							<span class="rounded border border-charcoal bg-paper px-2 py-0.5 font-mono text-xs font-bold text-navy-900">
+								{industry.code}
+							</span>
 						</div>
 
 						<h3 class="mt-5 font-heading text-lg font-bold text-navy-900">{industry.name}</h3>
@@ -69,16 +73,16 @@ import { INDUSTRIES, WHY_PILLARS } from '../data/site';
 		</div>
 
 		<!-- Why Grandeur Compact Strip -->
-		<div class="mt-14 rounded-xl border border-slate-border bg-white px-6 py-7 sm:px-8">
-			<p class="font-mono text-[11px] font-semibold tracking-[0.14em] text-steel-600 uppercase">
+		<div class="reveal neo-card mt-14 rounded-xl bg-kraft px-6 py-7 sm:px-8">
+			<p class="font-mono text-[11px] font-bold tracking-[0.14em] text-navy-900 uppercase">
 				Why Engineering &amp; Procurement Teams Work With Grandeur
 			</p>
 			<div class="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
 				{
 					WHY_PILLARS.map((pillar) => (
-						<div class="border-l-2 border-steel-400 pl-4">
+						<div class="border-l-2 border-navy-900 pl-4">
 							<h3 class="font-heading text-base font-bold text-navy-900">{pillar.title}</h3>
-							<p class="mt-1 text-sm leading-relaxed text-ink-muted">{pillar.detail}</p>
+							<p class="mt-1 text-sm leading-relaxed text-navy-900/80">{pillar.detail}</p>
 						</div>
 					))
 				}
