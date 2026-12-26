@@ -166,6 +166,66 @@ const localBusinessSchema = {
 				);
 				revealTargets.forEach((el) => observer.observe(el));
 			}
+			// Clean-URL Smooth Scroll for Same-Page Hash Links
+			const cleanUrl = () => {
+				const next = window.location.pathname + window.location.search;
+				if (window.location.hash) {
+					history.replaceState(null, '', next);
+				}
+			};
+
+			const scrollToTarget = (target: HTMLElement) => {
+				const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
+				if (target.id === 'top') {
+					window.scrollTo({ top: 0, behavior });
+				} else {
+					target.scrollIntoView({ behavior, block: 'start' });
+				}
+			};
+
+			const getHashTarget = (rawHash: string): HTMLElement | null => {
+				const fragment = rawHash.startsWith('#') ? rawHash.slice(1) : rawHash;
+				if (!fragment) return null;
+				try {
+					return document.getElementById(decodeURIComponent(fragment));
+				} catch {
+					return document.getElementById(fragment);
+				}
+			};
+
+			document.addEventListener('click', (event) => {
+				if (
+					event.defaultPrevented ||
+					event.button !== 0 ||
+					event.metaKey ||
+					event.ctrlKey ||
+					event.shiftKey ||
+					event.altKey
+				) {
+					return;
+				}
+				const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+				if (!anchor) return;
+				const href = anchor.getAttribute('href');
+				if (!href || href === '#') return;
+				const target = getHashTarget(href);
+				if (!target) return;
+
+				event.preventDefault();
+				scrollToTarget(target);
+				cleanUrl();
+			});
+
+			// If loaded with a hash (e.g. /#rfq), scroll once and strip the hash
+			if (window.location.hash && window.location.hash !== '#') {
+				const initialTarget = getHashTarget(window.location.hash);
+				if (initialTarget) {
+					requestAnimationFrame(() => {
+						scrollToTarget(initialTarget);
+						cleanUrl();
+					});
+				}
+			}
 		</script>
 	</body>
 </html>
