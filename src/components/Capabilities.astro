@@ -30,18 +30,18 @@ const images = {
 } as const;
 ---
 
-<section id="capabilities" class="bg-drafting-dots-kraft border-b-2 border-charcoal py-20 sm:py-24 lg:py-28">
+<section id="capabilities" class="bg-drafting-dots-kraft border-b-2 border-charcoal py-12 sm:py-16 md:py-20 lg:py-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<!-- Section Header -->
-		<div class="reveal flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+		<div class="reveal flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
 			<div class="max-w-2xl">
-				<span class="kraft-pill px-3 py-1 font-mono text-[11px] font-bold tracking-[0.14em] uppercase">
+				<span class="kraft-pill px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.12em] uppercase sm:text-[11px] sm:tracking-[0.14em]">
 					01 / Core Capabilities
 				</span>
-				<h2 class="mt-3.5 font-heading text-3xl font-bold text-navy-900 sm:text-4xl">
+				<h2 class="mt-3 font-heading text-2xl font-bold text-navy-900 sm:text-3xl lg:text-4xl">
 					Three Solution Pillars
 				</h2>
-				<p class="mt-3 text-base leading-relaxed text-ink-muted sm:text-[17px]">
+				<p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base lg:text-[17px]">
 					Engineered to cover heavy industrial protection, precision-machined components, and
 					requirement-driven custom manufacturing from a single accountable partner.
 				</p>
@@ -67,7 +67,7 @@ const images = {
 		</div>
 
 		<!-- 3-Column Neo-Industrial Capability Cards with Pinned Overlapping Icons -->
-		<div class="mt-16 grid grid-cols-1 gap-x-7 gap-y-12 lg:grid-cols-3 lg:gap-y-8">
+		<div class="mt-14 grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-3 lg:mt-16 lg:gap-x-7">
 			{
 				CAPABILITIES.map((cap, idx) => {
 					const asset = images[cap.id];
@@ -77,13 +77,13 @@ const images = {
 							class={`reveal ${delayClass} neo-card neo-card-interactive group relative flex flex-col rounded-xl bg-white`}
 						>
 							<!-- Pinned Isometric Icon overlapping Top-Right Corner -->
-							<div class="pointer-events-none absolute -top-7 right-3 z-20 flex h-16 w-16 items-center justify-center rounded-xl border-2 border-charcoal bg-paper-soft p-1.5 shadow-[3px_3px_0px_#0B2545] transition-transform duration-300 ease-out group-hover:rotate-3 group-hover:scale-105 sm:-top-8 sm:right-4 sm:h-[4.75rem] sm:w-[4.75rem]">
+							<div class="pointer-events-none absolute -top-6 right-2.5 z-20 flex h-14 w-14 items-center justify-center rounded-xl border-2 border-charcoal bg-paper-soft p-1.5 shadow-[3px_3px_0px_#0B2545] transition-transform duration-300 ease-out group-hover:rotate-3 group-hover:scale-105 sm:-top-8 sm:right-3 sm:h-20 sm:w-20">
 								<Image
 									src={asset.icon}
 									alt={asset.iconAlt}
 									class="h-full w-full object-contain mix-blend-multiply"
 									widths={[120, 175]}
-									sizes="76px"
+									sizes="(max-width: 640px) 56px, 80px"
 								/>
 							</div>
 
@@ -94,14 +94,14 @@ const images = {
 									alt={asset.alt}
 									class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
 									widths={[480, 720, 960]}
-									sizes="(max-width: 1024px) 100vw, 33vw"
+									sizes="(max-width: 768px) 100vw, 33vw"
 								/>
-								<span class="absolute top-3.5 left-3.5 rounded border border-charcoal bg-kraft px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider text-navy-900 shadow-[2px_2px_0px_#0B2545]">
+								<span class="absolute top-3 left-3 rounded border border-charcoal bg-kraft px-2 py-0.5 font-mono text-[10.5px] font-bold tracking-wider text-navy-900 shadow-[2px_2px_0px_#0B2545] sm:top-3.5 sm:left-3.5 sm:px-2.5 sm:text-[11px]">
 									{cap.code}
 								</span>
 							</div>
 
-							<div class="flex flex-1 flex-col p-6 sm:p-7">
+							<div class="flex flex-1 flex-col p-5 sm:p-6 lg:p-7">
 								<p class="font-mono text-[11px] font-bold tracking-[0.12em] text-steel-600 uppercase">
 									{cap.tagline}
 								</p>

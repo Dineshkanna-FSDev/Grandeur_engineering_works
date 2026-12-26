@@ -8,14 +8,14 @@ import { NAV_LINKS, SITE } from '../data/site';
 	id="site-header"
 	class="sticky top-0 z-40 w-full border-b-2 border-charcoal bg-paper/95 backdrop-blur-md transition-shadow duration-200"
 >
-	<div class="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+	<div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:h-[4.5rem] sm:gap-4 sm:px-6 lg:px-8">
 		<!-- Brand Circular Logo + Wordmark -->
 		<a
 			href="#top"
-			class="group flex items-center gap-3 focus-visible:rounded-md"
+			class="group flex min-w-0 items-center gap-2.5 focus-visible:rounded-md sm:gap-3"
 			aria-label={`${SITE.name} home`}
 		>
-			<div class="h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-charcoal bg-white shadow-[2px_2px_0px_#0B2545] transition-transform duration-200 group-hover:scale-105">
+			<div class="h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-charcoal bg-white shadow-[2px_2px_0px_#0B2545] transition-transform duration-200 group-hover:scale-105 sm:h-10 sm:w-10">
 				<Image
 					src={logoImg}
 					alt={`${SITE.name} logo`}
@@ -29,7 +29,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 				<span class="font-heading text-[15px] font-bold tracking-[0.06em] text-navy-900 sm:text-base">
 					GRANDEUR
 				</span>
-				<span class="mt-0.5 text-[10px] font-bold tracking-[0.15em] text-steel-600 uppercase sm:text-[10.5px]">
+				<span class="mt-0.5 hidden text-[10px] font-bold tracking-[0.15em] text-steel-600 uppercase sm:block sm:text-[10.5px]">
 					Engineering Works
 				</span>
 			</div>
@@ -49,8 +49,15 @@ import { NAV_LINKS, SITE } from '../data/site';
 			}
 		</nav>
 
-		<!-- Desktop CTA + Mobile Toggle -->
-		<div class="flex items-center gap-2.5">
+		<!-- Desktop CTA + Compact Mobile RFQ + Hamburger Toggle -->
+		<div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+			<a
+				href="#rfq"
+				class="neo-btn-primary inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-bold sm:hidden"
+			>
+				<span>RFQ</span>
+			</a>
+
 			<a
 				href="#rfq"
 				class="neo-btn-primary hidden items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold sm:inline-flex"
@@ -112,21 +119,21 @@ import { NAV_LINKS, SITE } from '../data/site';
 		class="hidden border-t-2 border-charcoal bg-paper-soft lg:hidden"
 		aria-label="Mobile navigation"
 	>
-		<div class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
+		<div class="mx-auto max-w-7xl space-y-1 px-4 py-3 sm:px-6">
 			{
 				NAV_LINKS.map((link) => (
 					<a
 						href={link.href}
-						class="mobile-nav-link block rounded-md px-3.5 py-2.5 text-[15px] font-semibold text-navy-900 transition-colors hover:bg-kraft"
+						class="mobile-nav-link block rounded-md px-3.5 py-3 text-base font-semibold text-navy-900 transition-colors hover:bg-kraft active:bg-kraft"
 					>
 						{link.label}
 					</a>
 				))
 			}
-			<div class="mt-4 grid grid-cols-1 gap-2.5 border-t-2 border-dashed border-slate-border pt-4 sm:grid-cols-2">
+			<div class="mt-3 grid grid-cols-1 gap-2.5 border-t-2 border-dashed border-slate-border pt-4 sm:grid-cols-2">
 				<a
 					href="#rfq"
-					class="mobile-nav-link neo-btn-primary inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-semibold"
+					class="mobile-nav-link neo-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-md px-4 py-3.5 text-sm font-bold"
 				>
 					Request a Quote
 				</a>
@@ -134,7 +141,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 					href={SITE.whatsappUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="mobile-nav-link neo-btn-secondary inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-semibold"
+					class="mobile-nav-link neo-btn-secondary inline-flex w-full items-center justify-center gap-2 rounded-md px-4 py-3.5 text-sm font-bold"
 				>
 					WhatsApp {SITE.phoneDisplay}
 				</a>

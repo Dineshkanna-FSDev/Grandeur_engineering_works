@@ -14,11 +14,11 @@ import { SITE, TICKER_ITEMS } from '../data/site';
 		DWG-GEW-001 // 11.0168° N, 76.9558° E
 	</div>
 
-	<div class="relative mx-auto max-w-7xl px-4 pt-12 pb-14 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8 lg:pt-20 lg:pb-20">
-		<div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+	<div class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+		<div class="grid grid-cols-1 items-center gap-9 lg:grid-cols-12 lg:gap-10">
 			<!-- Left Column: Typography & CTAs -->
 			<div class="relative lg:col-span-6">
-				<!-- Floating Bolts Accent tucked playfully near top-left badge -->
+				<!-- Floating Bolts Accent (hidden on mobile so it never overlaps text) -->
 				<div
 					class="animate-float-delayed pointer-events-none absolute -top-9 -left-6 z-10 hidden w-16 select-none sm:block md:-left-10 md:w-20"
 					aria-hidden="true"
@@ -34,31 +34,31 @@ import { SITE, TICKER_ITEMS } from '../data/site';
 				</div>
 
 				<!-- Kraft Beige Badge -->
-				<div class="kraft-pill relative z-20 mb-6 px-3.5 py-1.5 sm:ml-6">
-					<span class="h-2 w-2 rounded-full border border-charcoal bg-steel-500" aria-hidden="true"></span>
-					<span class="font-mono text-[10.5px] font-bold tracking-[0.12em] text-navy-900 uppercase sm:text-[11px]">
+				<div class="kraft-pill relative z-20 mb-5 px-3 py-1.5 sm:mb-6 sm:ml-6 sm:px-3.5">
+					<span class="h-2 w-2 shrink-0 rounded-full border border-charcoal bg-steel-500" aria-hidden="true"></span>
+					<span class="font-mono text-[10px] font-bold tracking-[0.1em] text-navy-900 uppercase sm:text-[11px] sm:tracking-[0.12em]">
 						Precision Engineering &amp; Packing
 					</span>
 				</div>
 
-				<h1 class="font-heading text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl lg:text-[3.65rem] lg:leading-[1.06]">
+				<h1 class="font-heading text-3xl font-bold leading-[1.1] tracking-tight text-navy-900 sm:text-4xl md:text-5xl lg:text-[3.65rem] lg:leading-[1.06]">
 					{SITE.tagline}
 				</h1>
 
-				<p class="mt-5 max-w-xl text-lg font-semibold leading-relaxed text-steel-700 sm:text-xl">
+				<p class="mt-4 max-w-xl text-base font-semibold leading-relaxed text-steel-700 sm:mt-5 sm:text-lg md:text-xl">
 					{SITE.subtitle}
 				</p>
 
-				<p class="mt-3.5 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
+				<p class="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted sm:mt-3.5 sm:text-base">
 					Built around customer drawings, samples, dimensions, and transit conditions — reliable
 					execution for procurement, engineering, and operations teams.
 				</p>
 
-				<!-- Dual Neo-Industrial CTAs -->
-				<div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+				<!-- Dual Neo-Industrial CTAs (full-width stacked on mobile) -->
+				<div class="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-3.5">
 					<a
 						href="#rfq"
-						class="neo-btn-primary inline-flex items-center justify-center gap-2.5 rounded-md px-6 py-3.5 text-sm font-bold sm:text-[15px]"
+						class="neo-btn-primary inline-flex w-full items-center justify-center gap-2.5 rounded-md px-6 py-3.5 text-sm font-bold sm:w-auto sm:text-[15px]"
 					>
 						<span>Request a Quote</span>
 						<svg
@@ -79,7 +79,7 @@ import { SITE, TICKER_ITEMS } from '../data/site';
 						href={SITE.whatsappUrl}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="neo-btn-secondary inline-flex items-center justify-center gap-2.5 rounded-md px-6 py-3.5 text-sm font-bold sm:text-[15px]"
+						class="neo-btn-secondary inline-flex w-full items-center justify-center gap-2.5 rounded-md px-6 py-3.5 text-sm font-bold sm:w-auto sm:text-[15px]"
 					>
 						<svg
 							class="h-4 w-4 shrink-0 text-[#16A34A]"
@@ -96,43 +96,43 @@ import { SITE, TICKER_ITEMS } from '../data/site';
 				</div>
 
 				<!-- Drafting-Style Spec Strip -->
-				<dl class="mt-10 grid max-w-lg grid-cols-3 divide-x-2 divide-charcoal/20 rounded-lg border-2 border-charcoal bg-paper-soft shadow-[4px_4px_0px_#0B2545]">
-					<div class="px-3.5 py-3 sm:px-5 sm:py-3.5">
-						<dt class="font-mono text-[10px] font-bold tracking-[0.12em] text-steel-600 uppercase">
+				<dl class="mt-8 grid max-w-lg grid-cols-3 divide-x-2 divide-charcoal/20 rounded-lg border-2 border-charcoal bg-paper-soft shadow-[4px_4px_0px_#0B2545] sm:mt-10">
+					<div class="px-2.5 py-2.5 sm:px-5 sm:py-3.5">
+						<dt class="font-mono text-[9.5px] font-bold tracking-[0.1em] text-steel-600 uppercase sm:text-[10px] sm:tracking-[0.12em]">
 							Pillars
 						</dt>
-						<dd class="mt-0.5 font-heading text-lg font-bold text-navy-900 sm:text-xl">03 Core</dd>
+						<dd class="mt-0.5 font-heading text-base font-bold text-navy-900 sm:text-xl">03 Core</dd>
 					</div>
-					<div class="px-3.5 py-3 sm:px-5 sm:py-3.5">
-						<dt class="font-mono text-[10px] font-bold tracking-[0.12em] text-steel-600 uppercase">
+					<div class="px-2.5 py-2.5 sm:px-5 sm:py-3.5">
+						<dt class="font-mono text-[9.5px] font-bold tracking-[0.1em] text-steel-600 uppercase sm:text-[10px] sm:tracking-[0.12em]">
 							Inspection
 						</dt>
-						<dd class="mt-0.5 font-heading text-lg font-bold text-navy-900 sm:text-xl">04 Gates</dd>
+						<dd class="mt-0.5 font-heading text-base font-bold text-navy-900 sm:text-xl">04 Gates</dd>
 					</div>
-					<div class="px-3.5 py-3 sm:px-5 sm:py-3.5">
-						<dt class="font-mono text-[10px] font-bold tracking-[0.12em] text-steel-600 uppercase">
+					<div class="px-2.5 py-2.5 sm:px-5 sm:py-3.5">
+						<dt class="font-mono text-[9.5px] font-bold tracking-[0.1em] text-steel-600 uppercase sm:text-[10px] sm:tracking-[0.12em]">
 							Open
 						</dt>
-						<dd class="mt-0.5 font-heading text-lg font-bold text-navy-900 sm:text-xl">Mon–Sat</dd>
+						<dd class="mt-0.5 font-heading text-base font-bold text-navy-900 sm:text-xl">Mon–Sat</dd>
 					</div>
 				</dl>
 			</div>
 
 			<!-- Right Column: Isometric Warehouse Scene with Clean Flex-Column Drafting Frame -->
 			<div class="relative mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none">
-				<div class="flex flex-col overflow-hidden rounded-2xl border-2 border-charcoal bg-white shadow-[6px_6px_0px_#0B2545] transition-transform duration-300 ease-out hover:-translate-y-1">
+				<div class="flex flex-col overflow-hidden rounded-2xl border-2 border-charcoal bg-white shadow-[4px_4px_0px_#0B2545] transition-transform duration-300 ease-out hover:-translate-y-1 sm:shadow-[6px_6px_0px_#0B2545]">
 					<!-- Top Header Bar -->
-					<div class="relative z-10 flex items-center justify-between border-b-2 border-[#2B3440]/10 bg-paper-soft px-4 py-2.5">
-						<span class="font-mono text-[10.5px] font-bold tracking-[0.14em] text-steel-600 uppercase">
+					<div class="relative z-10 flex items-center justify-between gap-2 border-b-2 border-[#2B3440]/10 bg-paper-soft px-3.5 py-2 sm:px-4 sm:py-2.5">
+						<span class="whitespace-nowrap font-mono text-[10px] font-bold tracking-[0.12em] text-steel-600 uppercase sm:text-xs sm:tracking-[0.14em]">
 							FIG. 01
 						</span>
-						<span class="font-mono text-[10.5px] font-bold tracking-[0.14em] text-navy-900/70 uppercase">
+						<span class="whitespace-nowrap font-mono text-[10px] font-bold tracking-[0.12em] text-navy-900/75 uppercase sm:text-xs sm:tracking-[0.14em]">
 							ISO / DISPATCH
 						</span>
 					</div>
 
 					<!-- Middle Content Area -->
-					<div class="flex items-center justify-center bg-white p-4 md:p-6">
+					<div class="flex items-center justify-center bg-white p-3.5 sm:p-5 md:p-6">
 						<Image
 							src={warehouseScene}
 							alt="Isometric warehouse illustration showing export pallets, loading dock, forklift, worker, and dispatch truck"
@@ -145,7 +145,7 @@ import { SITE, TICKER_ITEMS } from '../data/site';
 					</div>
 
 					<!-- Bottom Footer Strip -->
-					<div class="flex items-center justify-end px-4 pb-4">
+					<div class="flex items-center justify-end px-3.5 pb-3.5 sm:px-4 sm:pb-4">
 						<div class="inline-flex items-center gap-1.5 rounded-full border-2 border-charcoal bg-kraft px-3 py-1 shadow-[2px_2px_0px_#0B2545]">
 							<span class="h-1.5 w-1.5 rounded-full bg-steel-500" aria-hidden="true"></span>
 							<span class="font-mono text-[10px] font-bold tracking-[0.1em] text-navy-900 uppercase">
@@ -163,22 +163,15 @@ import { SITE, TICKER_ITEMS } from '../data/site';
 		class="border-y-2 border-charcoal bg-[#0B2545] text-white"
 		aria-label="Core engineering disciplines"
 	>
-		<ul class="mx-auto grid max-w-7xl grid-cols-2 items-center gap-y-3 px-6 py-3.5 md:flex md:justify-between md:gap-4">
+		<ul class="mx-auto grid max-w-7xl grid-cols-2 items-center gap-3 px-4 py-3.5 text-center sm:px-6 md:grid-cols-4 md:gap-4 lg:px-8">
 			{
-				TICKER_ITEMS.map((item, idx) => (
-					<>
-						<li class="text-center md:text-left">
-							<span class="inline-flex cursor-default items-center gap-2 font-heading text-xs font-bold tracking-[0.18em] text-white uppercase transition-colors hover:text-[#7CC4FA] sm:text-[13px]">
-								<span class="h-1.5 w-1.5 rounded-full bg-[#1D6FA5] md:hidden" aria-hidden="true"></span>
-								<span>{item}</span>
-							</span>
-						</li>
-						{idx < TICKER_ITEMS.length - 1 && (
-							<li class="hidden md:flex md:items-center" aria-hidden="true">
-								<span class="h-1.5 w-1.5 rounded-full bg-[#1D6FA5]"></span>
-							</li>
-						)}
-					</>
+				TICKER_ITEMS.map((item) => (
+					<li>
+						<span class="inline-flex cursor-default items-center justify-center gap-2 font-heading text-xs font-bold tracking-wider text-white uppercase transition-colors hover:text-[#7CC4FA] md:text-[13px] md:tracking-[0.16em]">
+							<span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D6FA5]" aria-hidden="true"></span>
+							<span>{item}</span>
+						</span>
+					</li>
 				))
 			}
 		</ul>
