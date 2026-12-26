@@ -303,30 +303,41 @@ const quantityOptions = [
 					<div id="rfq-status" aria-live="polite" class="mt-6 hidden rounded-lg border-2 p-4 text-sm"></div>
 
 					<!-- Submit Row -->
-					<div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-						<button
-							id="rfq-submit"
-							type="submit"
-							class="neo-btn-primary inline-flex w-full items-center justify-center gap-2.5 rounded-md px-7 py-3.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
-						>
-							<svg
-								id="rfq-spinner"
-								class="hidden h-4 w-4 animate-spin"
-								viewBox="0 0 24 24"
-								fill="none"
-								aria-hidden="true"
+					<div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+						<div class="group flex items-center gap-3">
+							<button
+								id="rfq-submit"
+								type="submit"
+								class="neo-btn-primary inline-flex w-full items-center justify-center gap-2.5 rounded-md px-7 py-3.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
 							>
-								<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-								<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4Z"></path>
-							</svg>
-							<span id="rfq-submit-text">Submit Quote Request</span>
-						</button>
+								<svg
+									id="rfq-spinner"
+									class="hidden h-4 w-4 animate-spin"
+									viewBox="0 0 24 24"
+									fill="none"
+									aria-hidden="true"
+								>
+									<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+									<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4Z"></path>
+								</svg>
+								<span id="rfq-submit-text">Submit Quote Request</span>
+							</button>
+
+							<Image
+								src={deliveryVanIcon}
+								alt=""
+								aria-hidden="true"
+								class="hidden h-10 w-10 shrink-0 object-contain mix-blend-multiply transition-transform duration-200 group-hover:translate-x-1 sm:block sm:h-12 sm:w-12"
+								widths={[96, 140]}
+								sizes="48px"
+							/>
+						</div>
 
 						<a
 							href={SITE.whatsappUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="neo-btn-secondary inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3.5 text-sm font-bold sm:w-auto"
+							class="neo-btn-secondary inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3.5 text-sm font-bold sm:ml-auto sm:w-auto"
 						>
 							<span>Or Send via WhatsApp</span>
 						</a>
