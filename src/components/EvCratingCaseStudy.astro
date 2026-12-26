@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import evCratingImg from '../assets/ev-crating.jpg';
+import { EV_CRATING_STEPS } from '../data/site';
+
+const quickSpecs = [
+	{ label: 'Application', value: 'Electric Three-Wheeler / Export Freight' },
+	{ label: 'Base Structure', value: 'Heavy-Duty Forklift Timber Skid' },
+	{ label: 'Restraint Method', value: 'Wheel Chocks + Diagonal Bracing' },
+	{ label: 'Outer Enclosure', value: 'Reinforced Plywood Panel Crate' },
+] as const;
+---
+
+<section id="ev-crating" class="relative overflow-hidden bg-navy-900 py-20 text-white sm:py-24 lg:py-28">
+	<div class="bg-engineering-grid absolute inset-0 opacity-45" aria-hidden="true"></div>
+
+	<div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<!-- Header -->
+		<div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+			<div class="lg:col-span-7">
+				<div class="inline-flex items-center gap-2 rounded-full border border-steel-400/40 bg-steel-500/15 px-3 py-1">
+					<span class="font-mono text-[11px] font-semibold tracking-[0.14em] text-steel-300 uppercase">
+						02 / Featured Case Study
+					</span>
+				</div>
+				<h2 class="mt-4 font-heading text-3xl font-bold text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+					EV Auto &amp; Export Crating
+				</h2>
+				<p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-[17px]">
+					Shipping electric vehicles demands zero-shift immobilization, surface protection against
+					abrasion, and structural rigidity engineered for multi-stage road, sea, and container
+					handling.
+				</p>
+			</div>
+
+			<div class="lg:col-span-5 lg:text-right">
+				<a
+					href="#rfq"
+					class="inline-flex items-center gap-2 rounded-md border border-steel-400/50 bg-steel-500/15 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-steel-500 hover:border-steel-500"
+				>
+					<span>Request Custom Crating Spec</span>
+					<svg
+						class="h-4 w-4"
+						viewBox="0 0 20 20"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M4 10h12m-5-5 5 5-5 5"></path>
+					</svg>
+				</a>
+			</div>
+		</div>
+
+		<!-- Visual Showcase Frame -->
+		<div class="mt-12 overflow-hidden rounded-xl border border-white/15 bg-navy-950 shadow-2xl shadow-navy-950/50">
+			<div class="relative aspect-[16/9] max-h-[500px] w-full overflow-hidden">
+				<Image
+					src={evCratingImg}
+					alt="Electric three-wheeler secured inside a custom plywood export crate with timber wheel chocks, diagonal bracing, ratchet straps, and foam wrap"
+					class="h-full w-full object-cover"
+					widths={[640, 1024, 1440]}
+					sizes="(max-width: 1280px) 100vw, 1216px"
+				/>
+				<div
+					class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent"
+					aria-hidden="true"
+				></div>
+				<div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 sm:bottom-6 sm:left-6 sm:right-6">
+					<span class="rounded bg-navy-950/85 px-3 py-1.5 font-mono text-[11px] font-medium tracking-wider text-steel-100 uppercase backdrop-blur-sm">
+						Cutaway View &bull; Internal Chocking &amp; Plywood Framing
+					</span>
+					<span class="rounded bg-steel-500/90 px-3 py-1.5 text-xs font-semibold text-white">
+						Zero-Shift Export Readiness
+					</span>
+				</div>
+			</div>
+
+			<dl class="grid grid-cols-1 divide-y divide-white/10 border-t border-white/10 bg-navy-950/95 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+				{
+					quickSpecs.map((spec) => (
+						<div class="px-5 py-4 sm:border-b sm:border-white/10 lg:border-b-0">
+							<dt class="font-mono text-[10.5px] font-medium tracking-[0.14em] text-steel-300 uppercase">
+								{spec.label}
+							</dt>
+							<dd class="mt-1 text-sm font-semibold text-white">{spec.value}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+
+		<!-- 5-Step Horizontal Timeline -->
+		<div class="mt-14">
+			<p class="font-mono text-xs font-semibold tracking-[0.16em] text-steel-300 uppercase">
+				5-Step Crating Workflow
+			</p>
+
+			<ol class="relative mt-6 grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-5">
+				<!-- Horizontal connector line on desktop -->
+				<div
+					class="pointer-events-none absolute top-5 right-[10%] left-[10%] hidden h-px bg-gradient-to-r from-steel-500/40 via-steel-400 to-steel-500/40 lg:block"
+					aria-hidden="true"
+				></div>
+
+				<!-- Vertical connector line on mobile -->
+				<div
+					class="pointer-events-none absolute top-5 bottom-5 left-5 w-px bg-steel-400/40 lg:hidden"
+					aria-hidden="true"
+				></div>
+
+				{
+					EV_CRATING_STEPS.map((item) => (
+						<li class="relative flex gap-4 lg:flex-col lg:gap-0">
+							<div class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-steel-400 bg-navy-900 font-mono text-xs font-bold text-white shadow-md">
+								{item.step}
+							</div>
+							<div class="flex-1 rounded-lg border border-white/10 bg-white/[0.04] p-4 transition-colors hover:border-steel-400/40 hover:bg-white/[0.07] lg:mt-5 lg:p-5">
+								<h3 class="font-heading text-base font-bold text-white">{item.title}</h3>
+								<p class="mt-2 text-sm leading-relaxed text-slate-300">{item.detail}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</div>
+</section>

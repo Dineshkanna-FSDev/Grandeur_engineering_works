@@ -1,0 +1,114 @@
+---
+import { OPERATING_STAGES, QUALITY_GATES } from '../data/site';
+---
+
+<section id="process" class="border-b border-slate-border bg-white py-20 sm:py-24 lg:py-28">
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<!-- Section Header -->
+		<div class="max-w-2xl">
+			<p class="font-mono text-xs font-semibold tracking-[0.16em] text-steel-600 uppercase">
+				04 / Execution &amp; Quality Mindset
+			</p>
+			<h2 class="mt-2.5 font-heading text-3xl font-bold text-navy-900 sm:text-4xl">
+				Structured From Requirement to Dispatch
+			</h2>
+			<p class="mt-3 text-base leading-relaxed text-ink-muted sm:text-[17px]">
+				A clear five-stage operating model backed by four disciplined quality gates so procurement
+				and engineering teams stay aligned at every milestone.
+			</p>
+		</div>
+
+		<!-- Part 1: 5-Stage Operating Model -->
+		<div class="mt-12">
+			<div class="flex items-center gap-3">
+				<span class="h-px w-8 bg-steel-500" aria-hidden="true"></span>
+				<h3 class="font-mono text-xs font-semibold tracking-[0.14em] text-navy-900 uppercase">
+					5-Stage Operating Model
+				</h3>
+			</div>
+
+			<ol class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5 lg:gap-3">
+				{
+					OPERATING_STAGES.map((stage, idx) => (
+						<li class="relative flex flex-col">
+							<div class="flex h-full flex-col rounded-xl border border-slate-border bg-surface p-5 transition-colors hover:border-steel-300 hover:bg-steel-50/40">
+								<div class="flex items-center justify-between">
+									<span class="inline-flex h-8 w-8 items-center justify-center rounded-md bg-navy-900 font-mono text-xs font-bold text-white">
+										{stage.code}
+									</span>
+									{idx < OPERATING_STAGES.length - 1 && (
+										<svg
+											class="hidden h-5 w-5 text-steel-500 lg:block"
+											viewBox="0 0 20 20"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M4 10h12m-4-4 4 4-4 4" />
+										</svg>
+									)}
+								</div>
+								<h4 class="mt-4 font-heading text-lg font-bold text-navy-900">{stage.title}</h4>
+								<p class="mt-2 text-sm leading-relaxed text-ink-muted">{stage.description}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+
+		<!-- Part 2: 4 Quality Gates -->
+		<div class="mt-16 rounded-2xl border border-slate-border bg-surface p-6 sm:p-8 lg:p-10">
+			<div class="flex flex-col gap-4 border-b border-slate-border pb-6 md:flex-row md:items-end md:justify-between">
+				<div>
+					<p class="font-mono text-xs font-semibold tracking-[0.14em] text-steel-600 uppercase">
+						4 Quality Gates
+					</p>
+					<h3 class="mt-1.5 font-heading text-2xl font-bold text-navy-900 sm:text-[1.7rem]">
+						Quality Starts Before Manufacturing
+					</h3>
+				</div>
+				<blockquote class="border-l-2 border-steel-500 pl-4 text-sm font-medium italic text-navy-900 md:max-w-sm">
+					&ldquo;Build to the requirement. Verify before delivery. Communicate clearly.&rdquo;
+				</blockquote>
+			</div>
+
+			<div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+				{
+					QUALITY_GATES.map((gate) => (
+						<article class="flex flex-col rounded-xl border border-slate-border bg-white p-5 transition-colors hover:border-steel-300">
+							<div class="flex items-center justify-between gap-2">
+								<span class="rounded bg-steel-50 px-2.5 py-1 font-mono text-[11px] font-bold tracking-wider text-steel-700">
+									{gate.code}
+								</span>
+								<svg
+									class="h-4 w-4 text-steel-500"
+									viewBox="0 0 20 20"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M10 2.5 16 5v4.5c0 4-2.5 6.8-6 8-3.5-1.2-6-4-6-8V5l6-2.5Z" />
+									<path d="m7.5 10 1.8 1.8 3.5-3.6" />
+								</svg>
+							</div>
+							<h4 class="mt-4 font-heading text-lg font-bold text-navy-900">{gate.title}</h4>
+							<p class="mt-2 text-sm leading-relaxed text-ink-muted">{gate.description}</p>
+						</article>
+					))
+				}
+			</div>
+
+			<p class="mt-6 text-xs text-ink-subtle">
+				Note: Project-specific inspection plans, dimensional reports, and customer quality
+				documentation can be agreed during RFQ review.
+			</p>
+		</div>
+	</div>
+</section>

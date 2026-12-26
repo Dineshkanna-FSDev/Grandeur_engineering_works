@@ -1,0 +1,188 @@
+---
+import { NAV_LINKS, SITE } from '../data/site';
+---
+
+<header
+	id="site-header"
+	class="sticky top-0 z-40 w-full border-b border-slate-border/90 bg-white/95 backdrop-blur-md transition-shadow duration-200"
+>
+	<div class="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+		<!-- Brand Mark + Wordmark -->
+		<a
+			href="#top"
+			class="group flex items-center gap-3 focus-visible:rounded-md"
+			aria-label={`${SITE.name} home`}
+		>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 40 40"
+				fill="none"
+				class="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
+				aria-hidden="true"
+			>
+				<rect width="40" height="40" rx="8" fill="#0B2545"></rect>
+				<path
+					d="M20 6L32 13V27L20 34L8 27V13L20 6Z"
+					stroke="#1D6FA5"
+					stroke-width="2.25"
+					stroke-linejoin="round"
+				></path>
+				<path
+					d="M24.5 16H17.25C16.007 16 15 17.007 15 18.25V21.75C15 22.993 16.007 24 17.25 24H24.5V20H20.25"
+					stroke="#FFFFFF"
+					stroke-width="2.6"
+					stroke-linecap="square"
+				></path>
+			</svg>
+			<div class="flex flex-col leading-none">
+				<span class="font-heading text-[15px] font-bold tracking-[0.06em] text-navy-900 sm:text-base">
+					GRANDEUR
+				</span>
+				<span class="mt-0.5 text-[10px] font-semibold tracking-[0.16em] text-steel-600 uppercase sm:text-[10.5px]">
+					Engineering Works
+				</span>
+			</div>
+		</a>
+
+		<!-- Desktop Navigation -->
+		<nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
+			{
+				NAV_LINKS.map((link) => (
+					<a
+						href={link.href}
+						class="rounded-md px-3.5 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-surface hover:text-navy-900"
+					>
+						{link.label}
+					</a>
+				))
+			}
+		</nav>
+
+		<!-- Desktop CTA + Mobile Toggle -->
+		<div class="flex items-center gap-2.5">
+			<a
+				href="#rfq"
+				class="hidden items-center gap-2 rounded-md bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-steel-500 sm:inline-flex"
+			>
+				<span>Request a Quote</span>
+				<svg
+					class="h-4 w-4"
+					viewBox="0 0 20 20"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M4 10h12m-5-5 5 5-5 5"></path>
+				</svg>
+			</a>
+
+			<button
+				id="mobile-menu-toggle"
+				type="button"
+				class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-border bg-white text-navy-900 transition-colors hover:bg-surface lg:hidden"
+				aria-controls="mobile-menu"
+				aria-expanded="false"
+				aria-label="Open navigation menu"
+			>
+				<svg
+					id="icon-menu-open"
+					class="h-5 w-5"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<path d="M4 7h16M4 12h16M4 17h16"></path>
+				</svg>
+				<svg
+					id="icon-menu-close"
+					class="hidden h-5 w-5"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<path d="M6 6l12 12M18 6L6 18"></path>
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<!-- Mobile Navigation Drawer -->
+	<div
+		id="mobile-menu"
+		class="hidden border-t border-slate-border bg-white lg:hidden"
+		aria-label="Mobile navigation"
+	>
+		<div class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
+			{
+				NAV_LINKS.map((link) => (
+					<a
+						href={link.href}
+						class="mobile-nav-link block rounded-md px-3.5 py-2.5 text-[15px] font-medium text-ink transition-colors hover:bg-surface hover:text-navy-900"
+					>
+						{link.label}
+					</a>
+				))
+			}
+			<div class="mt-4 grid grid-cols-1 gap-2.5 border-t border-slate-border pt-4 sm:grid-cols-2">
+				<a
+					href="#rfq"
+					class="mobile-nav-link inline-flex items-center justify-center gap-2 rounded-md bg-navy-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-steel-500"
+				>
+					Request a Quote
+				</a>
+				<a
+					href={SITE.whatsappUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="mobile-nav-link inline-flex items-center justify-center gap-2 rounded-md border border-slate-border-strong bg-white px-4 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-surface"
+				>
+					WhatsApp {SITE.phoneDisplay}
+				</a>
+			</div>
+		</div>
+	</div>
+</header>
+
+<script>
+	const header = document.getElementById('site-header');
+	const toggleBtn = document.getElementById('mobile-menu-toggle');
+	const mobileMenu = document.getElementById('mobile-menu');
+	const openIcon = document.getElementById('icon-menu-open');
+	const closeIcon = document.getElementById('icon-menu-close');
+
+	const setMenuState = (open: boolean) => {
+		if (!toggleBtn || !mobileMenu || !openIcon || !closeIcon) return;
+		mobileMenu.classList.toggle('hidden', !open);
+		openIcon.classList.toggle('hidden', open);
+		closeIcon.classList.toggle('hidden', !open);
+		toggleBtn.setAttribute('aria-expanded', String(open));
+		toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+	};
+
+	toggleBtn?.addEventListener('click', () => {
+		const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+		setMenuState(!isOpen);
+	});
+
+	document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+		link.addEventListener('click', () => setMenuState(false));
+	});
+
+	window.addEventListener(
+		'scroll',
+		() => {
+			if (!header) return;
+			header.classList.toggle('shadow-sm', window.scrollY > 12);
+		},
+		{ passive: true },
+	);
+</script>
