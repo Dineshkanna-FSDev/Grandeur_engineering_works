@@ -30,24 +30,36 @@ import { PORTFOLIO_ITEMS, SPEC_CHECKLIST } from '../data/site';
 						>
 							<div class="flex flex-col gap-5 sm:flex-row sm:items-start">
 								{idx === 0 && (
-									<div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal bg-paper-soft p-2 shadow-[3px_3px_0px_#0B2545] transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105 sm:h-24 sm:w-24">
+									<div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border-2 border-charcoal bg-[#E5DFD5]/60 p-2 shadow-[3px_3px_0px_#0B2545] transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105 sm:h-24 sm:w-24">
 										<Image
 											src={palletWrapIcon}
 											alt="Wrapped industrial plywood box and pallet illustration"
 											class="h-full w-full object-contain mix-blend-multiply"
-											widths={[120, 166]}
-											sizes="96px"
+											format="webp"
+											quality={75}
+											width={96}
+											height={86}
+											widths={[96, 166]}
+											sizes="(max-width: 639px) 80px, 96px"
+											loading="lazy"
+											decoding="async"
 										/>
 									</div>
 								)}
 								{idx === 1 && (
-									<div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-charcoal bg-[#F3EDE0] p-1 shadow-[3px_3px_0px_#0B2545] transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 sm:h-24 sm:w-24">
+									<div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-charcoal bg-[#E5DFD5]/60 p-1 shadow-[3px_3px_0px_#0B2545] transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 sm:h-24 sm:w-24">
 										<Image
 											src={palletStackIcon}
 											alt="Stacked wooden export pallets and skids illustration"
 											class="h-full w-full rounded-lg object-cover mix-blend-multiply"
-											widths={[160, 281]}
-											sizes="96px"
+											format="webp"
+											quality={75}
+											width={96}
+											height={101}
+											widths={[120, 220]}
+											sizes="(max-width: 639px) 80px, 96px"
+											loading="lazy"
+											decoding="async"
 										/>
 									</div>
 								)}

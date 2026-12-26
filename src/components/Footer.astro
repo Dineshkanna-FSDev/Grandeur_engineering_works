@@ -17,8 +17,14 @@ const currentYear = new Date().getFullYear();
 							src={logoImg}
 							alt={`${SITE.name} logo`}
 							class="h-full w-full object-cover"
-							widths={[96, 144]}
+							format="webp"
+							quality={80}
+							width={48}
+							height={48}
+							widths={[48, 96]}
 							sizes="48px"
+							loading="lazy"
+							decoding="async"
 						/>
 					</div>
 					<div class="flex flex-col leading-none">

@@ -6,7 +6,7 @@ import globalMapIcon from '../assets/global-map.png';
 import { OPERATING_STAGES, QUALITY_GATES } from '../data/site';
 ---
 
-<section id="process" class="bg-drafting-dots border-b-2 border-charcoal py-12 sm:py-16 md:py-20 lg:py-24">
+<section id="process" class="cv-auto bg-drafting-dots border-b-2 border-charcoal py-12 sm:py-16 md:py-20 lg:py-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<!-- Section Header with Conveyor Illustration -->
 		<div class="reveal flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-6">
@@ -28,8 +28,14 @@ import { OPERATING_STAGES, QUALITY_GATES } from '../data/site';
 					src={conveyorIcon}
 					alt="Isometric conveyor production line illustration"
 					class="h-full w-full object-contain mix-blend-multiply"
-					widths={[140, 175]}
+					format="webp"
+					quality={75}
+					width={112}
+					height={95}
+					widths={[112, 175]}
 					sizes="112px"
+					loading="lazy"
+					decoding="async"
 				/>
 			</div>
 		</div>
@@ -87,8 +93,14 @@ import { OPERATING_STAGES, QUALITY_GATES } from '../data/site';
 							src={qcMagnifierIcon}
 							alt="Magnifying glass inspecting packaged box and precision hardware illustration"
 							class="h-full w-full object-contain mix-blend-multiply"
-							widths={[120, 175]}
-							sizes="(max-width: 640px) 56px, 80px"
+							format="webp"
+							quality={75}
+							width={80}
+							height={68}
+							widths={[80, 160]}
+							sizes="(max-width: 639px) 56px, 80px"
+							loading="lazy"
+							decoding="async"
 						/>
 					</div>
 					<div>
@@ -144,13 +156,19 @@ import { OPERATING_STAGES, QUALITY_GATES } from '../data/site';
 		<!-- Part 3: Export & Domestic Dispatch Highlight with Global Map Illustration -->
 		<div class="reveal neo-card group mt-10 grid grid-cols-1 items-center gap-6 rounded-2xl bg-white p-6 sm:p-8 lg:grid-cols-12">
 			<div class="flex justify-center lg:col-span-4 lg:justify-start">
-				<div class="flex h-36 w-full max-w-[260px] items-center justify-center rounded-xl border-2 border-charcoal bg-paper-soft p-3 shadow-[3px_3px_0px_#0B2545] transition-transform duration-300 group-hover:rotate-1 group-hover:scale-[1.03]">
+				<div class="flex h-36 w-full max-w-[260px] items-center justify-center rounded-xl border-2 border-charcoal bg-[#E5DFD5]/60 p-3 shadow-[3px_3px_0px_#0B2545] transition-transform duration-300 group-hover:rotate-1 group-hover:scale-[1.03]">
 					<Image
 						src={globalMapIcon}
 						alt="Global export shipping map with cargo containers and dispatch routes illustration"
 						class="h-full w-full object-contain mix-blend-multiply"
-						widths={[220, 320]}
-						sizes="260px"
+						format="webp"
+						quality={75}
+						width={175}
+						height={148}
+						widths={[175, 260]}
+						sizes="(max-width: 1023px) 260px, 260px"
+						loading="lazy"
+						decoding="async"
 					/>
 				</div>
 			</div>

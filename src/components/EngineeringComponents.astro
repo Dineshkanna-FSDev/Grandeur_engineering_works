@@ -127,7 +127,7 @@ const CAPABILITY_TAGS = [
 
 <section
 	id="components"
-	class="bg-drafting-dots-kraft border-b-2 border-charcoal py-12 sm:py-16 md:py-20 lg:py-24"
+	class="cv-auto bg-drafting-dots-kraft border-b-2 border-charcoal py-12 sm:py-16 md:py-20 lg:py-24"
 >
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<!-- Section Header -->
@@ -197,15 +197,17 @@ const CAPABILITY_TAGS = [
 						data-component-category={item.category}
 						class="neo-card neo-card-interactive group flex flex-col overflow-hidden rounded-xl bg-white"
 					>
-						<div class="relative aspect-[4/3] overflow-hidden border-b-2 border-charcoal bg-paper-soft">
+						<div class="relative aspect-[4/3] overflow-hidden border-b-2 border-charcoal bg-[#E5DFD5]/60">
 							<Image
 								src={item.src}
 								alt={item.alt}
 								class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-								widths={[420, 610]}
-								quality={82}
+								format="webp"
+								widths={[400, 640, 800]}
+								quality={75}
 								loading="lazy"
-								sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+								decoding="async"
+								sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
 							/>
 							<span class="absolute top-2.5 left-2.5 rounded border border-charcoal bg-kraft px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-navy-900 uppercase shadow-[2px_2px_0px_#0B2545]">
 								{item.code}

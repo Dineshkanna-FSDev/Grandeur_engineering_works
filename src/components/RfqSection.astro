@@ -20,7 +20,7 @@ const quantityOptions = [
 ];
 ---
 
-<section id="rfq" class="bg-drafting-dots-kraft py-12 sm:py-16 md:py-20 lg:py-24">
+<section id="rfq" class="cv-auto bg-drafting-dots-kraft py-12 sm:py-16 md:py-20 lg:py-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div class="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 			<div class="max-w-2xl">
@@ -42,8 +42,14 @@ const quantityOptions = [
 					src={deliveryVanIcon}
 					alt=""
 					class="h-full w-full object-contain mix-blend-multiply"
+					format="webp"
+					quality={75}
+					width={96}
+					height={81}
 					widths={[96, 140]}
 					sizes="96px"
+					loading="lazy"
+					decoding="async"
 				/>
 			</div>
 		</div>
@@ -343,8 +349,14 @@ const quantityOptions = [
 								alt=""
 								aria-hidden="true"
 								class="hidden h-10 w-10 shrink-0 object-contain mix-blend-multiply transition-transform duration-200 group-hover:translate-x-1 sm:block sm:h-12 sm:w-12"
-								widths={[96, 140]}
+								format="webp"
+								quality={75}
+								width={48}
+								height={41}
+								widths={[48, 96]}
 								sizes="48px"
+								loading="lazy"
+								decoding="async"
 							/>
 						</div>
 

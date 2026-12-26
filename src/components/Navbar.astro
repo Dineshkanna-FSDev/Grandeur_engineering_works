@@ -20,9 +20,14 @@ import { NAV_LINKS, SITE } from '../data/site';
 					src={logoImg}
 					alt={`${SITE.name} logo`}
 					class="h-full w-full object-cover"
-					widths={[80, 120]}
+					format="webp"
+					quality={80}
+					width={40}
+					height={40}
+					widths={[40, 80]}
 					sizes="40px"
 					loading="eager"
+					decoding="async"
 				/>
 			</div>
 			<div class="flex flex-col leading-none">

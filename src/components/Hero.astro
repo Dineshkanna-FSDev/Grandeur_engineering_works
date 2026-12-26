@@ -27,9 +27,14 @@ import { SITE, TICKER_ITEMS } from '../data/site';
 						src={boltsImg}
 						alt=""
 						class="h-auto w-full -rotate-12 mix-blend-multiply drop-shadow-[0_2px_2px_rgba(11,37,69,0.08)]"
+						format="webp"
+						quality={75}
+						width={80}
+						height={68}
 						widths={[80, 120]}
 						sizes="80px"
-						loading="eager"
+						loading="lazy"
+						decoding="async"
 					/>
 				</div>
 
@@ -133,15 +138,20 @@ import { SITE, TICKER_ITEMS } from '../data/site';
 
 					<!-- Middle Content Area -->
 					<div class="flex items-center justify-center bg-white p-3.5 sm:p-5 md:p-6">
-						<Image
-							src={warehouseScene}
-							alt="Isometric warehouse illustration showing export pallets, loading dock, forklift, worker, and dispatch truck"
-							class="mx-auto h-auto w-full max-w-[500px] object-contain"
-							widths={[480, 760, 1024]}
-							sizes="(max-width: 1024px) 92vw, 46vw"
-							loading="eager"
-							fetchpriority="high"
-						/>
+						<div class="aspect-[2048/2048] w-full max-w-[500px] overflow-hidden rounded-lg bg-[#E5DFD5]/60">
+							<Image
+								src={warehouseScene}
+								alt="Isometric warehouse illustration showing export pallets, loading dock, forklift, worker, and dispatch truck"
+								class="h-full w-full object-contain"
+								format="webp"
+								quality={80}
+								widths={[480, 768, 1024, 1280]}
+								sizes="(max-width: 1023px) 100vw, 50vw"
+								loading="eager"
+								fetchpriority="high"
+								decoding="sync"
+							/>
+						</div>
 					</div>
 
 					<!-- Bottom Footer Strip -->

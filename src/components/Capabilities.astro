@@ -94,19 +94,29 @@ const sectionHrefMap = {
 									src={asset.icon}
 									alt={asset.iconAlt}
 									class="h-full w-full object-contain mix-blend-multiply"
+									format="webp"
+									quality={75}
+									width={80}
+									height={68}
 									widths={[120, 175]}
 									sizes="(max-width: 640px) 56px, 80px"
+									loading="lazy"
+									decoding="async"
 								/>
 							</div>
 
 							<!-- Framed Industrial Photo -->
-							<div class="relative aspect-[4/3] overflow-hidden rounded-t-[10px] border-b-2 border-charcoal bg-navy-900">
+							<div class="relative aspect-[4/3] overflow-hidden rounded-t-[10px] border-b-2 border-charcoal bg-[#E5DFD5]/60">
 								<Image
 									src={asset.src}
 									alt={asset.alt}
 									class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-									widths={[480, 720, 960]}
-									sizes="(max-width: 768px) 100vw, 33vw"
+									format="webp"
+									quality={75}
+									widths={[400, 640, 800]}
+									sizes="(max-width: 767px) 100vw, 33vw"
+									loading="lazy"
+									decoding="async"
 								/>
 								<span class="absolute top-3 left-3 rounded border border-charcoal bg-kraft px-2 py-0.5 font-mono text-[10.5px] font-bold tracking-wider text-navy-900 shadow-[2px_2px_0px_#0B2545] sm:top-3.5 sm:left-3.5 sm:px-2.5 sm:text-[11px]">
 									{cap.code}

@@ -2,21 +2,21 @@
 import { Image, getImage } from 'astro:assets';
 import evPackingShowcase from '../assets/ev-packing-showcase.png';
 
-// Pre-generate deferred high-resolution lightbox variants (quality 84, loaded only when opened)
+// Pre-generate deferred high-resolution lightbox variants (quality 80, loaded only when opened)
 const lightboxFallback = await getImage({
 	src: evPackingShowcase,
-	width: 2048,
+	width: 1920,
 	format: 'webp',
-	quality: 84,
+	quality: 80,
 });
-const lightboxWidths = [1440, 2048, 2688] as const;
+const lightboxWidths = [1280, 1920] as const;
 const lightboxSrcSetEntries = await Promise.all(
 	lightboxWidths.map(async (w) => {
 		const img = await getImage({
 			src: evPackingShowcase,
 			width: w,
 			format: 'webp',
-			quality: 84,
+			quality: 80,
 		});
 		return `${img.src} ${w}w`;
 	}),
@@ -113,16 +113,19 @@ const lightboxSrcSet = lightboxSrcSetEntries.join(', ');
 				<button
 					id="showcase-zoom-btn"
 					type="button"
-					class="group relative block w-full min-w-[760px] cursor-zoom-in bg-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-steel-500 sm:min-w-0"
+					class="group relative block aspect-[16/9] w-full min-w-[760px] cursor-zoom-in bg-[#E5DFD5]/60 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-steel-500 sm:min-w-0"
 					aria-label="Open full-size EV Auto Packing Process showcase"
 				>
 					<Image
 						src={evPackingShowcase}
 						alt="Complete 5-step EV auto packing process infographic showing vehicle inspection, positioning and wheel locking, protective wrapping, wooden crate enclosure, complete packing, packing details, key features, and dispatch logistics"
-						class="block h-auto w-full object-contain"
-						widths={[960, 1440, 2048]}
-						quality={90}
-						sizes="(max-width: 640px) 780px, (max-width: 1280px) 100vw, 1216px"
+						class="block h-full w-full object-contain"
+						format="webp"
+						widths={[640, 960, 1280]}
+						quality={78}
+						loading="lazy"
+						decoding="async"
+						sizes="(max-width: 639px) 760px, (max-width: 1279px) 100vw, 1216px"
 					/>
 					<span class="pointer-events-none absolute right-3 bottom-3 hidden items-center gap-1.5 rounded-md border border-charcoal bg-white/95 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-navy-900 uppercase shadow-[2px_2px_0px_#0B2545] transition-opacity duration-200 sm:inline-flex sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
 						<svg
