@@ -112,6 +112,7 @@ const quantityOptions = [
 
 					<a
 						href={SITE.whatsappUrl}
+						data-whatsapp-link
 						target="_blank"
 						rel="noopener noreferrer"
 						class="mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-md border-2 border-white bg-kraft px-4 py-3 text-sm font-bold text-navy-900 shadow-[3px_3px_0px_#1D6FA5] transition-all hover:bg-white hover:-translate-x-0.5 hover:-translate-y-0.5"
@@ -156,7 +157,9 @@ const quantityOptions = [
 								autocomplete="name"
 								placeholder="e.g. Karthik Sundaram"
 								class="form-field"
+								aria-invalid="false"
 							/>
+							<p id="rfq-name-error" class="mt-1 hidden text-xs font-semibold text-red-700" role="alert"></p>
 						</div>
 
 						<div>
@@ -171,7 +174,9 @@ const quantityOptions = [
 								autocomplete="organization"
 								placeholder="e.g. Apex Precision Motors Pvt Ltd"
 								class="form-field"
+								aria-invalid="false"
 							/>
+							<p id="rfq-company-error" class="mt-1 hidden text-xs font-semibold text-red-700" role="alert"></p>
 						</div>
 
 						<div>
@@ -186,7 +191,9 @@ const quantityOptions = [
 								autocomplete="email"
 								placeholder="procurement@company.com"
 								class="form-field"
+								aria-invalid="false"
 							/>
+							<p id="rfq-email-error" class="mt-1 hidden text-xs font-semibold text-red-700" role="alert"></p>
 						</div>
 
 						<div>
@@ -201,27 +208,31 @@ const quantityOptions = [
 								autocomplete="tel"
 								placeholder="+91 98XXX XXXXX"
 								class="form-field"
+								aria-invalid="false"
 							/>
+							<p id="rfq-phone-error" class="mt-1 hidden text-xs font-semibold text-red-700" role="alert"></p>
 						</div>
 
 						<div>
 							<label for="rfq-product" class="mb-1.5 block text-sm font-bold text-navy-900">
 								Product / Application <span class="text-steel-600">*</span>
 							</label>
-							<select id="rfq-product" name="product" required class="form-field">
+							<select id="rfq-product" name="product" required class="form-field" aria-invalid="false">
 								<option value="" disabled selected>Select capability or product…</option>
 								{productOptions.map((option) => <option value={option}>{option}</option>)}
 							</select>
+							<p id="rfq-product-error" class="mt-1 hidden text-xs font-semibold text-red-700" role="alert"></p>
 						</div>
 
 						<div>
 							<label for="rfq-quantity" class="mb-1.5 block text-sm font-bold text-navy-900">
 								Quantity / Volume <span class="text-steel-600">*</span>
 							</label>
-							<select id="rfq-quantity" name="quantity" required class="form-field">
+							<select id="rfq-quantity" name="quantity" required class="form-field" aria-invalid="false">
 								<option value="" disabled selected>Select order type…</option>
 								{quantityOptions.map((option) => <option value={option}>{option}</option>)}
 							</select>
+							<p id="rfq-quantity-error" class="mt-1 hidden text-xs font-semibold text-red-700" role="alert"></p>
 						</div>
 
 						<div class="sm:col-span-2">
@@ -236,7 +247,9 @@ const quantityOptions = [
 								required
 								placeholder="Share overall L × W × H dimensions, approximate weight, material grade, forklift/handling access, domestic or export transit details, or machining tolerances…"
 								class="form-field resize-y"
+								aria-invalid="false"
 							></textarea>
+							<p id="rfq-specs-error" class="mt-1 hidden text-xs font-semibold text-red-700" role="alert"></p>
 						</div>
 
 						<div class="sm:col-span-2">
@@ -267,6 +280,7 @@ const quantityOptions = [
 									type="file"
 									accept=".pdf,.png,.jpg,.jpeg,.webp,.step,.stp,.iges,.igs,.dwg,.dxf,.zip"
 									class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+									aria-invalid="false"
 								/>
 								<svg
 									class="h-7 w-7 text-steel-600"
@@ -296,6 +310,7 @@ const quantityOptions = [
 									Remove file
 								</button>
 							</div>
+							<p id="rfq-attachment-error" class="mt-1 hidden text-xs font-semibold text-red-700" role="alert"></p>
 						</div>
 					</div>
 
@@ -335,6 +350,7 @@ const quantityOptions = [
 
 						<a
 							href={SITE.whatsappUrl}
+							data-whatsapp-link
 							target="_blank"
 							rel="noopener noreferrer"
 							class="neo-btn-secondary inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3.5 text-sm font-bold sm:ml-auto sm:w-auto"
@@ -353,6 +369,10 @@ const quantityOptions = [
 	</div>
 </section>
 
+<script define:vars={{ whatsappNumber: SITE.whatsappNumber }}>
+	window.__GEW_WHATSAPP_NUMBER__ = whatsappNumber;
+</script>
+
 <script>
 	const MAX_FILE_BYTES = 4 * 1024 * 1024; // 4 MB
 	const ALLOWED_EXTENSIONS = new Set([
@@ -370,16 +390,127 @@ const quantityOptions = [
 		'.zip',
 	]);
 
+	const BASE_WA_TEXT =
+		'Hello Grandeur Engineering Works, I would like to discuss a custom engineering or industrial packaging requirement.';
+	const whatsappNumber =
+		(window as unknown as { __GEW_WHATSAPP_NUMBER__?: string }).__GEW_WHATSAPP_NUMBER__ ||
+		'917604819458';
+
 	const form = document.getElementById('rfq-form') as HTMLFormElement | null;
+	const productSelect = document.getElementById('rfq-product') as HTMLSelectElement | null;
 	const fileInput = document.getElementById('rfq-attachment') as HTMLInputElement | null;
 	const fileLabel = document.getElementById('file-label');
 	const fileHint = document.getElementById('file-hint');
 	const fileClear = document.getElementById('file-clear');
 	const dropzone = document.getElementById('file-dropzone');
+	const attachmentError = document.getElementById('rfq-attachment-error');
 	const statusBox = document.getElementById('rfq-status');
 	const submitBtn = document.getElementById('rfq-submit') as HTMLButtonElement | null;
 	const submitText = document.getElementById('rfq-submit-text');
 	const spinner = document.getElementById('rfq-spinner');
+	const whatsappLinks = document.querySelectorAll<HTMLAnchorElement>('[data-whatsapp-link]');
+
+	const requiredFieldMessages: Record<string, string> = {
+		'rfq-name': 'Please enter your full name.',
+		'rfq-company': 'Please enter your company name.',
+		'rfq-email': 'Please enter a valid work email address.',
+		'rfq-phone': 'Please enter your phone or WhatsApp number.',
+		'rfq-product': 'Please select a product or application.',
+		'rfq-quantity': 'Please select a quantity or order type.',
+		'rfq-specs': 'Please share dimensions, material, or critical requirements.',
+	};
+
+	const setFieldError = (
+		field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement,
+		message: string | null,
+	) => {
+		const errorId = `${field.id}-error`;
+		const errorEl = document.getElementById(errorId);
+		if (message) {
+			field.setAttribute('aria-invalid', 'true');
+			field.setAttribute('aria-describedby', errorId);
+			field.classList.add('border-red-600');
+			if (errorEl) {
+				errorEl.textContent = message;
+				errorEl.classList.remove('hidden');
+			}
+		} else {
+			field.setAttribute('aria-invalid', 'false');
+			field.removeAttribute('aria-describedby');
+			field.classList.remove('border-red-600');
+			if (errorEl) {
+				errorEl.textContent = '';
+				errorEl.classList.add('hidden');
+			}
+		}
+	};
+
+	const clearAllFieldErrors = () => {
+		Object.keys(requiredFieldMessages).forEach((id) => {
+			const field = document.getElementById(id) as
+				| HTMLInputElement
+				| HTMLSelectElement
+				| HTMLTextAreaElement
+				| null;
+			if (field) setFieldError(field, null);
+		});
+		if (fileInput) setFieldError(fileInput, null);
+	};
+
+	const updateWhatsappLinks = (productValue: string) => {
+		const text = productValue
+			? `Hello Grandeur Engineering Works, I would like to discuss a requirement for: ${productValue}.`
+			: BASE_WA_TEXT;
+		const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+		whatsappLinks.forEach((link) => {
+			link.href = url;
+		});
+	};
+
+	const selectProductOption = (value: string) => {
+		if (!productSelect || !value) return;
+		const match = Array.from(productSelect.options).find(
+			(opt) => opt.value.toLowerCase() === value.toLowerCase(),
+		);
+		if (match) {
+			productSelect.value = match.value;
+			setFieldError(productSelect, null);
+			updateWhatsappLinks(match.value);
+		}
+	};
+
+	// Capability / section CTA links pre-select the matching Product/Application
+	document.querySelectorAll<HTMLAnchorElement>('[data-rfq-product]').forEach((trigger) => {
+		trigger.addEventListener('click', () => {
+			const desiredProduct = trigger.dataset.rfqProduct || '';
+			selectProductOption(desiredProduct);
+		});
+	});
+
+	// Support optional query param (?product=...) on direct links
+	const initialProduct = new URLSearchParams(window.location.search).get('product');
+	if (initialProduct) selectProductOption(initialProduct);
+
+	// Sync WhatsApp greeting whenever dropdown changes
+	productSelect?.addEventListener('change', () => {
+		updateWhatsappLinks(productSelect.value);
+	});
+
+	// Clear field error immediately when user fixes input
+	Object.keys(requiredFieldMessages).forEach((id) => {
+		const field = document.getElementById(id) as
+			| HTMLInputElement
+			| HTMLSelectElement
+			| HTMLTextAreaElement
+			| null;
+		if (!field) return;
+		const eventName = field.tagName === 'SELECT' ? 'change' : 'input';
+		field.addEventListener(eventName, () => {
+			if (field.checkValidity()) {
+				setFieldError(field, null);
+			}
+		});
+	});
 
 	const formatBytes = (bytes: number) => {
 		if (bytes < 1024) return `${bytes} B`;
@@ -387,12 +518,25 @@ const quantityOptions = [
 		return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 	};
 
+	const setDropzoneDragState = (active: boolean) => {
+		dropzone?.classList.toggle('border-steel-500', active);
+		dropzone?.classList.toggle('bg-steel-50/70', active);
+	};
+
 	const resetFileUI = () => {
-		if (fileInput) fileInput.value = '';
+		if (fileInput) {
+			fileInput.value = '';
+			fileInput.setAttribute('aria-invalid', 'false');
+			fileInput.removeAttribute('aria-describedby');
+		}
+		if (attachmentError) {
+			attachmentError.textContent = '';
+			attachmentError.classList.add('hidden');
+		}
 		if (fileLabel) fileLabel.textContent = 'Click to attach or drag & drop your file';
 		if (fileHint) fileHint.textContent = 'PDF, PNG, JPG, STEP, IGES, DWG, or DXF (up to 4 MB)';
 		fileClear?.classList.add('hidden');
-		dropzone?.classList.remove('border-steel-500', 'bg-steel-50/50', 'border-red-500');
+		dropzone?.classList.remove('border-steel-500', 'bg-steel-50/50', 'bg-steel-50/70', 'border-red-500');
 	};
 
 	const showStatus = (type: 'success' | 'error', title: string, detail: string) => {
@@ -441,8 +585,7 @@ const quantityOptions = [
 		return null;
 	};
 
-	fileInput?.addEventListener('change', () => {
-		const file = fileInput.files?.[0];
+	const applyFileSelection = (file: File | undefined) => {
 		if (!file) {
 			resetFileUI();
 			return;
@@ -451,15 +594,47 @@ const quantityOptions = [
 		if (error) {
 			resetFileUI();
 			dropzone?.classList.add('border-red-500');
+			if (fileInput) setFieldError(fileInput, error);
 			showStatus('error', 'Attachment not accepted', error);
 			return;
 		}
 		statusBox?.classList.add('hidden');
 		dropzone?.classList.remove('border-red-500');
 		dropzone?.classList.add('border-steel-500', 'bg-steel-50/50');
+		if (fileInput) setFieldError(fileInput, null);
 		if (fileLabel) fileLabel.textContent = file.name;
 		if (fileHint) fileHint.textContent = `${formatBytes(file.size)} — ready to attach`;
 		fileClear?.classList.remove('hidden');
+	};
+
+	// Visual drag-over feedback for the file dropzone
+	['dragenter', 'dragover'].forEach((evtName) => {
+		dropzone?.addEventListener(evtName, (e) => {
+			e.preventDefault();
+			setDropzoneDragState(true);
+		});
+	});
+
+	dropzone?.addEventListener('dragleave', (e) => {
+		const dragEvent = e as DragEvent;
+		if (!dropzone.contains(dragEvent.relatedTarget as Node | null)) {
+			setDropzoneDragState(false);
+		}
+	});
+
+	dropzone?.addEventListener('drop', (e) => {
+		setDropzoneDragState(false);
+		const dragEvent = e as DragEvent;
+		const droppedFiles = dragEvent.dataTransfer?.files;
+		if (droppedFiles && droppedFiles.length > 0 && fileInput) {
+			e.preventDefault();
+			fileInput.files = droppedFiles;
+			applyFileSelection(droppedFiles[0]);
+		}
+	});
+
+	fileInput?.addEventListener('change', () => {
+		applyFileSelection(fileInput.files?.[0]);
 	});
 
 	fileClear?.addEventListener('click', (e) => {
@@ -471,14 +646,33 @@ const quantityOptions = [
 	form?.addEventListener('submit', async (e) => {
 		e.preventDefault();
 		statusBox?.classList.add('hidden');
+		clearAllFieldErrors();
 
-		if (!form.checkValidity()) {
-			form.reportValidity();
+		let firstInvalid: HTMLElement | null = null;
+		Object.entries(requiredFieldMessages).forEach(([id, fallbackMsg]) => {
+			const field = document.getElementById(id) as
+				| HTMLInputElement
+				| HTMLSelectElement
+				| HTMLTextAreaElement
+				| null;
+			if (!field) return;
+			if (!field.checkValidity()) {
+				const msg =
+					field.validity.typeMismatch && field.id === 'rfq-email'
+						? 'Please enter a valid work email address.'
+						: fallbackMsg;
+				setFieldError(field, msg);
+				if (!firstInvalid) firstInvalid = field;
+			}
+		});
+
+		if (firstInvalid) {
 			showStatus(
 				'error',
 				'Please complete required fields',
-				'Ensure Name, Company, Email, Phone, Product/Application, Quantity, and Specifications are filled in.',
+				'Review the highlighted fields above and try submitting again.',
 			);
+			firstInvalid.focus();
 			return;
 		}
 
@@ -486,7 +680,9 @@ const quantityOptions = [
 		if (attachedFile) {
 			const fileErr = validateFile(attachedFile);
 			if (fileErr) {
+				if (fileInput) setFieldError(fileInput, fileErr);
 				showStatus('error', 'Attachment error', fileErr);
+				fileInput?.focus();
 				return;
 			}
 		}
@@ -521,7 +717,9 @@ const quantityOptions = [
 				`${result.message || 'Our engineering desk has received your requirement and will respond shortly.'}${refText}`,
 			);
 			form.reset();
+			clearAllFieldErrors();
 			resetFileUI();
+			updateWhatsappLinks('');
 		} catch {
 			showStatus(
 				'error',

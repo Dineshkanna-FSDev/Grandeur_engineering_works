@@ -6,12 +6,79 @@ import { SITE } from '../data/site';
 interface Props {
 	title?: string;
 	description?: string;
+	canonicalUrl?: string;
 }
 
+const SITE_ORIGIN = 'https://grandeurengineeringworks.in';
+
 const {
-	title = `${SITE.name} | Precision Engineering & Industrial Packaging, Coimbatore`,
-	description = 'Custom industrial packaging, plywood boxes, export crates, wooden pallets, CNC machining, and fabrication solutions from Coimbatore, Tamil Nadu.',
+	title = 'Grandeur Engineering Works | Precision Engineering & Industrial Packaging Coimbatore',
+	description = 'Custom industrial packaging, plywood crates, EV auto export packing, CNC machining, and fabrication solutions in Coimbatore, Tamil Nadu. Request a quote.',
+	canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? SITE_ORIGIN).toString(),
 } = Astro.props;
+
+const ogImageUrl = `${SITE_ORIGIN}/logo.png`;
+
+const localBusinessSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'LocalBusiness',
+	name: 'Grandeur Engineering Works',
+	url: SITE_ORIGIN,
+	logo: ogImageUrl,
+	image: ogImageUrl,
+	description,
+	telephone: '+91 76048 19458',
+	email: 'info@grandeurengineeringworks.co.in',
+	address: {
+		'@type': 'PostalAddress',
+		addressLocality: 'Coimbatore',
+		addressRegion: 'Tamil Nadu',
+		addressCountry: 'IN',
+	},
+	openingHoursSpecification: [
+		{
+			'@type': 'OpeningHoursSpecification',
+			dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+			opens: '08:00',
+			closes: '18:00',
+		},
+	],
+	areaServed: ['Coimbatore', 'Tamil Nadu', 'India'],
+	hasOfferCatalog: {
+		'@type': 'OfferCatalog',
+		name: 'Industrial Engineering & Packaging Solutions',
+		itemListElement: [
+			{
+				'@type': 'Offer',
+				itemOffered: {
+					'@type': 'Service',
+					name: 'Industrial Packaging & Wooden Crates',
+				},
+			},
+			{
+				'@type': 'Offer',
+				itemOffered: {
+					'@type': 'Service',
+					name: 'EV Auto Export Crating',
+				},
+			},
+			{
+				'@type': 'Offer',
+				itemOffered: {
+					'@type': 'Service',
+					name: 'Precision Engineering & CNC Machining',
+				},
+			},
+			{
+				'@type': 'Offer',
+				itemOffered: {
+					'@type': 'Service',
+					name: 'Custom Fabrication',
+				},
+			},
+		],
+	},
+};
 ---
 
 <!doctype html>
@@ -22,19 +89,33 @@ const {
 		<link rel="icon" type="image/png" href="/logo.png" />
 		<link rel="apple-touch-icon" href="/logo.png" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="robots" content="index, follow" />
 		<meta name="theme-color" content="#0B2545" />
 
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
 
 		<!-- Open Graph -->
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:locale" content="en_IN" />
+		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:image" content={ogImageUrl} />
 
-		<!-- Typography: Space Grotesk (Headings) + Inter (Body) -->
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:url" content={canonicalUrl} />
+		<meta name="twitter:image" content={ogImageUrl} />
+
+		<!-- Structured Data (LocalBusiness JSON-LD) -->
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+
+		<!-- Typography: Space Grotesk (Headings) + Inter (Body) + JetBrains Mono (Labels) -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link

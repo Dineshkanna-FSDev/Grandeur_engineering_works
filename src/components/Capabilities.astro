@@ -28,6 +28,12 @@ const images = {
 		iconAlt: 'Industrial manufacturing factory illustration',
 	},
 } as const;
+
+const rfqProductMap = {
+	packaging: 'Industrial Packaging (Plywood Boxes / Crates)',
+	components: 'CNC Machining Components (Turning / Milling / Drilling)',
+	custom: 'Custom Fabrication & Assembly',
+} as const;
 ---
 
 <section id="capabilities" class="bg-drafting-dots-kraft border-b-2 border-charcoal py-12 sm:py-16 md:py-20 lg:py-24">
@@ -138,6 +144,7 @@ const images = {
 									</span>
 									<a
 										href="#rfq"
+										data-rfq-product={rfqProductMap[cap.id]}
 										class="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 transition-colors hover:text-steel-600"
 									>
 										<span>Inquire</span>

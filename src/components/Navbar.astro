@@ -175,6 +175,15 @@ import { NAV_LINKS, SITE } from '../data/site';
 		link.addEventListener('click', () => setMenuState(false));
 	});
 
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		const isOpen = toggleBtn?.getAttribute('aria-expanded') === 'true';
+		if (isOpen) {
+			setMenuState(false);
+			toggleBtn?.focus();
+		}
+	});
+
 	window.addEventListener(
 		'scroll',
 		() => {

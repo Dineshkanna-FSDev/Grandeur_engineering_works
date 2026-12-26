@@ -1,6 +1,27 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import evPackingShowcase from '../assets/ev-packing-showcase.png';
+
+// Pre-generate deferred high-resolution lightbox variants (quality 84, loaded only when opened)
+const lightboxFallback = await getImage({
+	src: evPackingShowcase,
+	width: 2048,
+	format: 'webp',
+	quality: 84,
+});
+const lightboxWidths = [1440, 2048, 2688] as const;
+const lightboxSrcSetEntries = await Promise.all(
+	lightboxWidths.map(async (w) => {
+		const img = await getImage({
+			src: evPackingShowcase,
+			width: w,
+			format: 'webp',
+			quality: 84,
+		});
+		return `${img.src} ${w}w`;
+	}),
+);
+const lightboxSrcSet = lightboxSrcSetEntries.join(', ');
 ---
 
 <section id="ev-crating" class="relative overflow-hidden border-b-2 border-charcoal bg-navy-900 py-12 text-white sm:py-16 md:py-20 lg:py-24">
@@ -44,6 +65,7 @@ import evPackingShowcase from '../assets/ev-packing-showcase.png';
 
 				<a
 					href="#rfq"
+					data-rfq-product="EV Auto & Export Crating"
 					class="inline-flex w-full items-center justify-center gap-2 rounded-md border-2 border-white bg-steel-500 px-5 py-3 text-sm font-bold text-white shadow-[3px_3px_0px_#061529] transition-all hover:bg-steel-400 hover:-translate-x-0.5 hover:-translate-y-0.5 sm:w-auto"
 				>
 					<span>Request Safe Packing Quote</span>
@@ -154,13 +176,16 @@ import evPackingShowcase from '../assets/ev-packing-showcase.png';
 			</button>
 		</div>
 		<div class="overflow-auto p-2 sm:p-4">
-			<Image
-				src={evPackingShowcase}
+			<img
+				id="showcase-lightbox-img"
 				alt="Full-resolution EV auto packing process showcase"
+				width={evPackingShowcase.width}
+				height={evPackingShowcase.height}
+				data-src={lightboxFallback.src}
+				data-srcset={lightboxSrcSet}
+				data-sizes="96vw"
+				decoding="async"
 				class="block h-auto w-full min-w-[680px] object-contain sm:min-w-0"
-				widths={[1440, 2048, 2688]}
-				quality={92}
-				sizes="96vw"
 			/>
 		</div>
 	</dialog>
@@ -169,9 +194,22 @@ import evPackingShowcase from '../assets/ev-packing-showcase.png';
 <script>
 	const zoomBtn = document.getElementById('showcase-zoom-btn');
 	const lightbox = document.getElementById('showcase-lightbox') as HTMLDialogElement | null;
+	const lightboxImg = document.getElementById('showcase-lightbox-img') as HTMLImageElement | null;
 	const closeBtn = document.getElementById('showcase-lightbox-close');
 
+	const ensureLightboxImageLoaded = () => {
+		if (!lightboxImg || lightboxImg.dataset.loaded === 'true') return;
+		const src = lightboxImg.dataset.src;
+		const srcset = lightboxImg.dataset.srcset;
+		const sizes = lightboxImg.dataset.sizes;
+		if (sizes) lightboxImg.sizes = sizes;
+		if (srcset) lightboxImg.srcset = srcset;
+		if (src) lightboxImg.src = src;
+		lightboxImg.dataset.loaded = 'true';
+	};
+
 	zoomBtn?.addEventListener('click', () => {
+		ensureLightboxImageLoaded();
 		lightbox?.showModal();
 	});
 
