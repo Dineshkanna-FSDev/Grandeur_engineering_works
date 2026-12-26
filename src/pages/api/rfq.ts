@@ -4,7 +4,7 @@ import { Resend } from 'resend';
 export const prerender = false;
 
 const DEFAULT_TO_EMAIL = 'info@grandeurengineeringworks.co.in';
-const DEFAULT_FROM_EMAIL = 'Grandeur Engineering RFQ <onboarding@resend.dev>';
+const DEFAULT_FROM_EMAIL = 'Grandeur Engineering RFQ <rfq@grandeurengineeringworks.in>';
 const MAX_FILE_BYTES = 4 * 1024 * 1024; // 4 MB
 const ALLOWED_EXTENSIONS = new Set([
 	'.pdf',
