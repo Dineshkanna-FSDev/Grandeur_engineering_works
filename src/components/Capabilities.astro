@@ -34,6 +34,12 @@ const rfqProductMap = {
 	components: 'CNC Machining Components (Turning / Milling / Drilling)',
 	custom: 'Custom Fabrication & Assembly',
 } as const;
+
+const sectionHrefMap = {
+	packaging: '#ev-crating',
+	components: '#components',
+	custom: '#process',
+} as const;
 ---
 
 <section id="capabilities" class="bg-drafting-dots-kraft border-b-2 border-charcoal py-12 sm:py-16 md:py-20 lg:py-24">
@@ -138,29 +144,40 @@ const rfqProductMap = {
 									))}
 								</ul>
 
-								<div class="mt-6 flex items-center justify-between border-t-2 border-charcoal/15 pt-4">
-									<span class="rounded-full border border-charcoal/60 bg-kraft px-2.5 py-0.5 text-[10.5px] font-bold tracking-wide text-navy-900 uppercase">
-										{cap.metric}
-									</span>
+								<div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-charcoal/15 pt-4">
 									<a
-										href="#rfq"
-										data-rfq-product={rfqProductMap[cap.id]}
-										class="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 transition-colors hover:text-steel-600"
+										href={sectionHrefMap[cap.id]}
+										class="rounded-full border border-charcoal/60 bg-kraft px-2.5 py-0.5 text-[10.5px] font-bold tracking-wide text-navy-900 uppercase transition-colors hover:bg-kraft-dark"
 									>
-										<span>Inquire</span>
-										<svg
-											class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-											viewBox="0 0 20 20"
-											fill="none"
-											stroke="currentColor"
-											stroke-width="2.2"
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											aria-hidden="true"
-										>
-											<path d="M4 10h12m-5-5 5 5-5 5" />
-										</svg>
+										{cap.metric}
 									</a>
+									<div class="flex items-center gap-3">
+										<a
+											href={sectionHrefMap[cap.id]}
+											class="text-xs font-bold text-steel-700 underline decoration-steel-400/60 underline-offset-4 transition-colors hover:text-navy-900"
+										>
+											Explore
+										</a>
+										<a
+											href="#rfq"
+											data-rfq-product={rfqProductMap[cap.id]}
+											class="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 transition-colors hover:text-steel-600"
+										>
+											<span>Inquire</span>
+											<svg
+												class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+												viewBox="0 0 20 20"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="2.2"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												aria-hidden="true"
+											>
+												<path d="M4 10h12m-5-5 5 5-5 5" />
+											</svg>
+										</a>
+									</div>
 								</div>
 							</div>
 						</article>

@@ -13,7 +13,7 @@ const SITE_ORIGIN = 'https://grandeurengineeringworks.in';
 
 const {
 	title = 'Grandeur Engineering Works | Precision Engineering & Industrial Packaging Coimbatore',
-	description = 'Custom industrial packaging, plywood crates, EV auto export packing, CNC machining, and fabrication solutions in Coimbatore, Tamil Nadu. Request a quote.',
+	description = 'Custom industrial packaging, plywood crates, EV auto export packing, copper machined components, light steel machining, CNC turning, and industrial parts fabrication in Coimbatore, Tamil Nadu. Request a quote.',
 	canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? SITE_ORIGIN).toString(),
 } = Astro.props;
 
@@ -66,14 +66,21 @@ const localBusinessSchema = {
 				'@type': 'Offer',
 				itemOffered: {
 					'@type': 'Service',
-					name: 'Precision Engineering & CNC Machining',
+					name: 'Copper Machined Components & Electrical Parts',
 				},
 			},
 			{
 				'@type': 'Offer',
 				itemOffered: {
 					'@type': 'Service',
-					name: 'Custom Fabrication',
+					name: 'Light Steel Machining & CNC Turning',
+				},
+			},
+			{
+				'@type': 'Offer',
+				itemOffered: {
+					'@type': 'Service',
+					name: 'Custom Fabrication & Industrial Parts',
 				},
 			},
 		],

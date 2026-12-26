@@ -41,7 +41,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 				NAV_LINKS.map((link) => (
 					<a
 						href={link.href}
-						class="rounded-md px-3.5 py-2 text-sm font-semibold text-navy-900/80 transition-colors hover:bg-kraft hover:text-navy-900"
+						class="whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold text-navy-900/80 transition-colors hover:bg-kraft hover:text-navy-900 xl:px-3.5"
 					>
 						{link.label}
 					</a>
@@ -60,7 +60,7 @@ import { NAV_LINKS, SITE } from '../data/site';
 
 			<a
 				href="#rfq"
-				class="neo-btn-primary hidden items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold sm:inline-flex"
+				class="neo-btn-primary hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold sm:inline-flex"
 			>
 				<span>Request a Quote</span>
 				<svg

@@ -1,0 +1,306 @@
+---
+import { Image } from 'astro:assets';
+import copperMachinedParts from '../assets/copper-machined-parts.jpg';
+import copperAssemblyAssortment from '../assets/copper-assembly-assortment.jpg';
+import copperNozzlesPins from '../assets/copper-nozzles-pins.jpg';
+import copperTerminalsPair from '../assets/copper-terminals-pair.jpg';
+import steelGearsShafts from '../assets/steel-gears-shafts.jpg';
+import steelShaftsPulleys from '../assets/steel-shafts-pulleys.jpg';
+import steelFlangesRings from '../assets/steel-flanges-rings.jpg';
+import steelManifoldGears from '../assets/steel-manifold-gears.jpg';
+import cncLatheTurning from '../assets/cnc-lathe-turning.jpg';
+import cncTappingAction from '../assets/cnc-tapping-action.jpg';
+
+type Category = 'copper' | 'steel' | 'action';
+
+interface ComponentItem {
+	category: Category;
+	categoryLabel: string;
+	code: string;
+	title: string;
+	alt: string;
+	src: ImageMetadata;
+}
+
+const FILTER_TABS = [
+	{ id: 'all', label: 'All Components', count: 10 },
+	{ id: 'copper', label: 'Copper Parts', count: 4 },
+	{ id: 'steel', label: 'Light-Steel & Alloy Parts', count: 4 },
+	{ id: 'action', label: 'Machining In-Action', count: 2 },
+] as const;
+
+const COMPONENT_ITEMS: ComponentItem[] = [
+	// Copper Parts
+	{
+		category: 'copper',
+		categoryLabel: 'Copper',
+		code: 'CU-01',
+		title: 'Custom Copper Blocks, Flanges & Heatsinks',
+		alt: 'Precision CNC machined copper blocks, circular flanges, threaded bushings, and finned heatsinks',
+		src: copperMachinedParts,
+	},
+	{
+		category: 'copper',
+		categoryLabel: 'Copper',
+		code: 'CU-02',
+		title: 'Precision Copper Rods, Bushings & Housings',
+		alt: 'Assorted turned and milled copper rods, cylindrical bushings, collars, and machined housings',
+		src: copperAssemblyAssortment,
+	},
+	{
+		category: 'copper',
+		categoryLabel: 'Copper',
+		code: 'CU-03',
+		title: 'Threaded & Knurled Copper Nozzles / Contact Tips',
+		alt: 'Precision threaded and knurled copper nozzles, pins, and electrical contact tips',
+		src: copperNozzlesPins,
+	},
+	{
+		category: 'copper',
+		categoryLabel: 'Copper',
+		code: 'CU-04',
+		title: 'Machined Copper Terminal & Connector Blocks',
+		alt: 'Pair of precision-milled copper electrical terminal and connector blocks',
+		src: copperTerminalsPair,
+	},
+	// Light-Steel & Alloy Parts
+	{
+		category: 'steel',
+		categoryLabel: 'Light Steel',
+		code: 'LS-01',
+		title: 'Helical Gears, Splined Shafts & Housings',
+		alt: 'Precision-machined helical gears, splined steel shafts, and differential housings',
+		src: steelGearsShafts,
+	},
+	{
+		category: 'steel',
+		categoryLabel: 'Light Steel',
+		code: 'LS-02',
+		title: 'CNC Turned Shafts, Pulleys, Pinions & Studs',
+		alt: 'Assortment of CNC turned light-steel shafts, pulleys, pinions, bushes, and threaded studs',
+		src: steelShaftsPulleys,
+	},
+	{
+		category: 'steel',
+		categoryLabel: 'Light Steel',
+		code: 'LS-03',
+		title: 'Machined Steel Flanges, Rings & Bearing Hubs',
+		alt: 'Machined light-steel flanges, precision rings, and bearing hub components',
+		src: steelFlangesRings,
+	},
+	{
+		category: 'steel',
+		categoryLabel: 'Light Steel',
+		code: 'LS-04',
+		title: 'Light-Steel Manifolds, Gears, Collars & Brackets',
+		alt: 'Custom light-steel manifolds, gears, spacer collars, and machined brackets',
+		src: steelManifoldGears,
+	},
+	// Machining In-Action
+	{
+		category: 'action',
+		categoryLabel: 'In-Action',
+		code: 'MC-01',
+		title: 'Precision CNC Lathe Turning & Threading',
+		alt: 'CNC lathe turning and precision threading on a stainless steel shaft held in a three-jaw chuck',
+		src: cncLatheTurning,
+	},
+	{
+		category: 'action',
+		categoryLabel: 'In-Action',
+		code: 'MC-02',
+		title: 'Multi-Hole Drilling & Tapping Operations',
+		alt: 'Industrial drilling and tapping operation creating threaded bores in a machined metal part',
+		src: cncTappingAction,
+	},
+];
+
+const CAPABILITY_TAGS = [
+	'CNC Turning',
+	'VMC Milling',
+	'Drilling & Tapping',
+	'Copper & Brass',
+	'Light Steel / MS / SS',
+	'Tolerance as per Drawing',
+] as const;
+---
+
+<section
+	id="components"
+	class="bg-drafting-dots-kraft border-b-2 border-charcoal py-12 sm:py-16 md:py-20 lg:py-24"
+>
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<!-- Section Header -->
+		<div class="reveal flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+			<div class="max-w-2xl">
+				<span class="kraft-pill px-3 py-1 font-mono text-[10.5px] font-bold tracking-[0.12em] uppercase sm:text-[11px] sm:tracking-[0.14em]">
+					04 / Engineering Components
+				</span>
+				<h2 class="mt-3 font-heading text-2xl font-bold text-navy-900 sm:text-3xl lg:text-4xl">
+					Precision Copper &amp; Light-Steel Machined Components
+				</h2>
+				<p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base lg:text-[17px]">
+					Drawing-based CNC turning, milling, drilling, tapping, and custom parts built to tight
+					dimensional tolerances for industrial and electrical applications.
+				</p>
+			</div>
+
+			<div class="shrink-0">
+				<span class="inline-flex items-center gap-2 rounded-full border-2 border-charcoal bg-white px-3.5 py-1.5 font-mono text-[10.5px] font-bold tracking-[0.1em] text-navy-900 uppercase shadow-[2px_2px_0px_#0B2545]">
+					<span class="h-2 w-2 rounded-full bg-steel-500" aria-hidden="true"></span>
+					<span>Drawing-to-Part Execution</span>
+				</span>
+			</div>
+		</div>
+
+		<!-- Interactive Category Filter Tabs -->
+		<div
+			class="reveal mt-8 flex flex-wrap gap-2.5 sm:mt-10"
+			role="tablist"
+			aria-label="Filter machined components by category"
+		>
+			{
+				FILTER_TABS.map((tab, idx) => (
+					<button
+						type="button"
+						role="tab"
+						data-component-filter={tab.id}
+						aria-selected={idx === 0 ? 'true' : 'false'}
+						class={`component-tab inline-flex items-center gap-2 rounded-md border-2 border-charcoal px-3.5 py-2 text-xs font-bold transition-all sm:px-4 sm:py-2.5 sm:text-sm ${
+							idx === 0
+								? 'bg-navy-900 text-white shadow-[3px_3px_0px_#1D6FA5]'
+								: 'bg-white text-navy-900 shadow-[2px_2px_0px_#0B2545] hover:bg-kraft'
+						}`}
+					>
+						<span>{tab.label}</span>
+						<span
+							class={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+								idx === 0 ? 'bg-steel-500 text-white' : 'bg-kraft text-navy-900'
+							}`}
+							data-tab-count
+						>
+							{tab.count}
+						</span>
+					</button>
+				))
+			}
+		</div>
+
+		<!-- Responsive Image Showcase Grid -->
+		<div
+			id="components-grid"
+			class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
+		>
+			{
+				COMPONENT_ITEMS.map((item) => (
+					<figure
+						data-component-category={item.category}
+						class="neo-card neo-card-interactive group flex flex-col overflow-hidden rounded-xl bg-white"
+					>
+						<div class="relative aspect-[4/3] overflow-hidden border-b-2 border-charcoal bg-paper-soft">
+							<Image
+								src={item.src}
+								alt={item.alt}
+								class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+								widths={[420, 610]}
+								quality={82}
+								loading="lazy"
+								sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+							/>
+							<span class="absolute top-2.5 left-2.5 rounded border border-charcoal bg-kraft px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-navy-900 uppercase shadow-[2px_2px_0px_#0B2545]">
+								{item.code}
+							</span>
+							<span class="absolute top-2.5 right-2.5 rounded border border-charcoal/80 bg-white/95 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-steel-700 uppercase">
+								{item.categoryLabel}
+							</span>
+						</div>
+						<figcaption class="flex flex-1 items-center p-4 sm:p-5">
+							<h3 class="font-heading text-sm font-bold leading-snug text-navy-900 sm:text-base">
+								{item.title}
+							</h3>
+						</figcaption>
+					</figure>
+				))
+			}
+		</div>
+
+		<!-- Bottom Action Strip: Capability Tags + Quote CTA -->
+		<div class="reveal neo-card mt-10 flex flex-col gap-5 rounded-xl bg-paper-soft p-5 sm:mt-12 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+			<div>
+				<p class="font-mono text-[10.5px] font-bold tracking-[0.14em] text-steel-600 uppercase">
+					Machining Capabilities
+				</p>
+				<ul class="mt-2.5 flex flex-wrap gap-2">
+					{
+						CAPABILITY_TAGS.map((tag) => (
+							<li class="rounded-full border border-charcoal/50 bg-kraft px-3 py-1 text-xs font-bold text-navy-900">
+								{tag}
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<a
+				href="#rfq"
+				data-rfq-product="CNC Machining Components (Turning / Milling / Drilling)"
+				class="neo-btn-primary inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-md px-6 py-3.5 text-sm font-bold sm:w-auto"
+			>
+				<span>Request Component Quote</span>
+				<svg
+					class="h-4 w-4"
+					viewBox="0 0 20 20"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M4 10h12m-5-5 5 5-5 5"></path>
+				</svg>
+			</a>
+		</div>
+	</div>
+</section>
+
+<script>
+	const tabs = document.querySelectorAll<HTMLButtonElement>('[data-component-filter]');
+	const cards = document.querySelectorAll<HTMLElement>('[data-component-category]');
+
+	const setActiveTab = (activeFilter: string) => {
+		tabs.forEach((tab) => {
+			const isActive = tab.dataset.componentFilter === activeFilter;
+			tab.setAttribute('aria-selected', String(isActive));
+
+			tab.classList.toggle('bg-navy-900', isActive);
+			tab.classList.toggle('text-white', isActive);
+			tab.classList.toggle('shadow-[3px_3px_0px_#1D6FA5]', isActive);
+
+			tab.classList.toggle('bg-white', !isActive);
+			tab.classList.toggle('text-navy-900', !isActive);
+			tab.classList.toggle('shadow-[2px_2px_0px_#0B2545]', !isActive);
+			tab.classList.toggle('hover:bg-kraft', !isActive);
+
+			const badge = tab.querySelector('[data-tab-count]');
+			if (badge) {
+				badge.classList.toggle('bg-steel-500', isActive);
+				badge.classList.toggle('text-white', isActive);
+				badge.classList.toggle('bg-kraft', !isActive);
+				badge.classList.toggle('text-navy-900', !isActive);
+			}
+		});
+
+		cards.forEach((card) => {
+			const matches = activeFilter === 'all' || card.dataset.componentCategory === activeFilter;
+			card.classList.toggle('hidden', !matches);
+		});
+	};
+
+	tabs.forEach((tab) => {
+		tab.addEventListener('click', () => {
+			const filter = tab.dataset.componentFilter || 'all';
+			setActiveTab(filter);
+		});
+	});
+</script>

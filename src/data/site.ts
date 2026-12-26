@@ -15,12 +15,10 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS = [
-	{ label: 'Capabilities', href: '#capabilities' },
-	{ label: 'EV Crating', href: '#ev-crating' },
-	{ label: 'Portfolio', href: '#portfolio' },
-	{ label: 'Process', href: '#process' },
+	{ label: 'Industrial Packaging', href: '#ev-crating' },
+	{ label: 'Engineering Components', href: '#components' },
+	{ label: 'Custom Engineering', href: '#process' },
 	{ label: 'Industries', href: '#industries' },
-	{ label: 'RFQ', href: '#rfq' },
 ] as const;
 
 export const TICKER_ITEMS = [
