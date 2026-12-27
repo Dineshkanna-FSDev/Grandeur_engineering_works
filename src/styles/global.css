@@ -177,12 +177,6 @@
 	animation: float 6s ease-in-out 1.4s infinite;
 }
 
-/* Off-screen rendering optimization for heavy below-the-fold sections */
-.cv-auto {
-	content-visibility: auto;
-	contain-intrinsic-size: 1px 700px;
-}
-
 /* Intersection Observer Scroll Reveal */
 .reveal {
 	opacity: 0;

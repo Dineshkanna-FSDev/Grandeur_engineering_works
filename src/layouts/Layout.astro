@@ -185,6 +185,8 @@ const localBusinessSchema = {
 				const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
 				if (target.id === 'top') {
 					window.scrollTo({ top: 0, behavior });
+				} else if (target.id === 'footer') {
+					window.scrollTo({ top: document.documentElement.scrollHeight, behavior });
 				} else {
 					target.scrollIntoView({ behavior, block: 'start' });
 				}
