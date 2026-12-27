@@ -113,9 +113,21 @@ const currentYear = new Date().getFullYear();
 		</div>
 
 		<!-- Bottom Bar -->
-		<div class="mt-12 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+		<div class="mt-12 flex flex-col items-center gap-2.5 border-t border-white/15 pt-6 text-center text-xs text-slate-400 md:flex-row md:items-center md:gap-4 md:text-left">
 			<p>&copy; {currentYear} {SITE.name}. All rights reserved.</p>
+			<span class="hidden text-white/25 md:inline" aria-hidden="true">&bull;</span>
 			<p>{SITE.region}</p>
+			<p class="text-[11px] text-white/60 md:ml-auto">
+				Designed &amp; Built by{' '}
+				<a
+					href="https://www.linkedin.com/in/dinesh-kanna-r/"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="underline-offset-2 transition-colors hover:text-[#7CB4D8] hover:underline"
+				>
+					Dinesh Kanna R
+				</a>
+			</p>
 		</div>
 	</div>
 </footer>
