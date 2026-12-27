@@ -19,6 +19,7 @@ export const NAV_LINKS = [
 	{ label: 'Engineering Components', href: '#components' },
 	{ label: 'Custom Engineering', href: '#process' },
 	{ label: 'Industries', href: '#industries' },
+	{ label: 'Contact Us', href: '#footer' },
 ] as const;
 
 export const TICKER_ITEMS = [
